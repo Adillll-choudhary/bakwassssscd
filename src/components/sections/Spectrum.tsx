@@ -207,11 +207,19 @@ export default function Spectrum() {
 
             <OliverParallax />
             
-            <div className="w-full pb-32 flex justify-center mt-12">
-                <Link href="/case-studies">
-                    <button className="px-12 py-5 rounded-full bg-accent text-[#030305] font-black uppercase tracking-[0.2em] hover:bg-white transition-colors duration-300 shadow-xl text-sm">
-                        View Success Stories
-                    </button>
+            <div className="w-full pb-32 flex justify-center mt-12 relative z-20">
+                <Link
+                    href="/case-studies"
+                    className="group relative inline-flex items-center gap-4 px-10 sm:px-14 py-4 sm:py-5 rounded-full bg-[#3CFF8F] text-black font-universo font-black text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_0_35px_rgba(60,255,143,0.4)] hover:shadow-[0_0_55px_rgba(60,255,143,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden"
+                >
+                    {/* Ambient subtle glow pulse */}
+                    <span className="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    
+                    <span className="relative z-10">View Success Stories</span>
+                    
+                    <div className="relative z-10 w-8 h-8 rounded-full bg-black text-[#3CFF8F] flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-black group-hover:text-white">
+                        <ArrowUpRight size={16} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                    </div>
                 </Link>
             </div>
         </section>
