@@ -35,9 +35,9 @@ export default function BackToTop() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0, y: 20 }}
                     onClick={scrollToTop}
-                    className="fixed bottom-8 right-8 z-50 p-4 rounded-full bg-accent text-black shadow-[0_0_20px_rgba(172,200,162,0.4)] hover:shadow-[0_0_30px_rgba(172,200,162,0.6)] transition-all hover:scale-110 active:scale-95 group"
+                    className="fixed bottom-8 right-8 z-50 p-4 rounded-full bg-[#3CFF8F] text-black shadow-[0_0_25px_rgba(60,255,143,0.45)] hover:shadow-[0_0_40px_rgba(60,255,143,0.8)] transition-all hover:scale-110 active:scale-95 group cursor-pointer"
                 >
-                    <ArrowUp className="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
+                    <ArrowUp className="w-6 h-6 stroke-[2.5] group-hover:-translate-y-1 transition-transform" />
                 </motion.button>
             )}
         </AnimatePresence>

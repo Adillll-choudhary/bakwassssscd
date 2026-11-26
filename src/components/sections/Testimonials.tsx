@@ -55,9 +55,9 @@ const testimonials = [
 
 // Success metrics
 const metrics = [
-    { label: "Lead Growth", value: "250%", icon: TrendingUp, color: "#ACC8A2" },
-    { label: "Client Satisfaction", value: "98%", icon: Users, color: "#7FA876" },
-    { label: "Engagement Rate", value: "340%", icon: Zap, color: "#ACC8A2" },
+    { label: "Lead Growth", value: "250%", icon: TrendingUp, color: "#3CFF8F" },
+    { label: "Client Satisfaction", value: "98%", icon: Users, color: "#3CFF8F" },
+    { label: "Engagement Rate", value: "340%", icon: Zap, color: "#3CFF8F" },
 ];
 
 export default function Testimonials() {
@@ -97,7 +97,7 @@ export default function Testimonials() {
                         x: ['-10%', '10%', '-10%']
                     }}
                     transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] bg-accent/20 rounded-full blur-[160px]"
+                    className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] bg-[#3CFF8F]/15 rounded-full blur-[160px]"
                 />
                 <motion.div
                     animate={{
@@ -106,7 +106,7 @@ export default function Testimonials() {
                         x: ['10%', '-10%', '10%']
                     }}
                     transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-accent/10 rounded-full blur-[140px]"
+                    className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#3CFF8F]/10 rounded-full blur-[140px]"
                 />
             </div>
 
@@ -148,7 +148,7 @@ export default function Testimonials() {
                             viewport={{ once: true }}
                             className="bg-[#0B0D10]/60 backdrop-blur-2xl border border-white/5 hover:border-[#3CFF8F]/20 shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:shadow-[0_8px_32px_rgba(60,255,143,0.15)] rounded-[2.5rem] p-10 relative overflow-hidden group transition-all duration-500"
                         >
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 blur-3xl rounded-full" />
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#3CFF8F]/15 blur-3xl rounded-full" />
                             <div className="relative z-10 flex items-center justify-between">
                                 <div className="space-y-2">
                                     <div className="flex gap-1 mb-2">
@@ -175,14 +175,14 @@ export default function Testimonials() {
                                     initial={{ opacity: 0, y: 10 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.4 + i * 0.1 }}
-                                    className="flex items-center gap-4 text-accent hover:translate-x-2 transition-transform cursor-pointer group"
+                                    className="flex items-center gap-4 hover:translate-x-2 transition-transform cursor-pointer group"
                                 >
-                                    <div className="w-10 h-10 rounded-full flex items-center justify-center bg-accent/10 border border-accent/20 group-hover:bg-accent group-hover:text-black transition-all">
-                                        <metric.icon size={18} />
+                                    <div className="w-11 h-11 rounded-full flex items-center justify-center bg-[#3CFF8F]/10 border border-[#3CFF8F]/30 text-[#3CFF8F] group-hover:bg-[#3CFF8F] group-hover:text-black group-hover:shadow-[0_0_20px_rgba(60,255,143,0.5)] transition-all">
+                                        <metric.icon size={19} className="transition-transform group-hover:scale-110" />
                                     </div>
                                     <div>
-                                        <span className="text-xs text-text-secondary uppercase tracking-widest block mb-0.5">{metric.label}</span>
-                                        <span className="text-lg font-bold">{metric.value}+</span>
+                                        <span className="text-xs text-white/50 uppercase tracking-widest block mb-0.5 font-medium">{metric.label}</span>
+                                        <span className="text-xl font-universo font-black text-[#3CFF8F] tracking-tight">{metric.value}+</span>
                                     </div>
                                 </motion.div>
                             ))}
@@ -282,7 +282,7 @@ export default function Testimonials() {
                                             setCurrentIndex(i);
                                         }
                                     }}
-                                    className={`relative h-1.5 transition-all duration-500 rounded-full ${i === currentIndex ? "w-12 bg-accent shadow-[0_0_15px_rgba(172,200,162,0.6)]" : "w-2 bg-white/20 hover:bg-white/40"
+                                    className={`relative h-1.5 transition-all duration-500 rounded-full ${i === currentIndex ? "w-12 bg-[#3CFF8F] shadow-[0_0_15px_rgba(60,255,143,0.6)]" : "w-2 bg-white/20 hover:bg-white/40"
                                         }`}
                                 />
                             ))}
