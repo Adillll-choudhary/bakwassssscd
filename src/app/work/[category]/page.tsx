@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import CategoryWorkClient from "@/components/sections/CategoryWorkClient";
 
 export async function generateStaticParams() {
@@ -20,5 +21,9 @@ export async function generateStaticParams() {
 }
 
 export default function CategoryPage() {
-    return <CategoryWorkClient />;
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-black" />}>
+            <CategoryWorkClient />
+        </Suspense>
+    );
 }

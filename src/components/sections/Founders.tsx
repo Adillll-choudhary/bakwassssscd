@@ -16,14 +16,14 @@ const founders = [
         badge: "The Visionary",
         objectPosition: "center 8%",
         bio: [
-            <span key="1">At just 19 years old, <span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">J</span>amal <span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">A</span>dil represents the new generation of creative entrepreneurs.</span>,
-            <span key="2">Col<span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">d</span>une Studio was born from a dream where creativity meets professionalism.</span>,
-            <span key="3">In every project, his v<span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">i</span>sion creates a story worth telling.</span>,
-            <span key="4">He is not just running a studio, he is bui<span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">l</span>ding a legacy.</span>
+            "At just 19 years old, Jamal Adil represents the new generation of creative entrepreneurs.",
+            "Coldune Studio was born from a dream where creativity meets professionalism.",
+            "In every project, his vision creates a story worth telling.",
+            "He is not just running a studio, he is building a legacy."
         ],
         quote: "Age is not a limitation when passion and hard work walk together.",
         signature: "Jamal Adil",
-        accent: "#ACC8A2",
+        accent: "#3CFF8F",
         socials: {
             instagram: "https://www.instagram.com/iadillchoudhary17?igsh=d212djhra3kzM2Vk&utm_source=qr",
             linkedin: "https://www.linkedin.com/in/adil-choudhary-831a7035a?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
@@ -38,16 +38,16 @@ const founders = [
         badge: "The Visual Maestro",
         objectPosition: "center",
         bio: [
-            <span key="1"><span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">A</span>rslan is a highly skilled creative professional specializing in visual production.</span>,
-            <span key="2">Raw cinematic moments a<span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">r</span>e his expertise, communicating emotion in every frame.</span>,
-            <span key="3">With a <span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">s</span>oulful approach, he commands cameras with instinctive precision.</span>,
-            <span key="4">Contro<span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">l</span>ling light and shadow to deliver maximum impact.</span>,
-            <span key="5"><span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">A</span>rtistry is his language, speaking fluently through every edit.</span>,
-            <span key="6">Defined by u<span className="text-4xl md:text-5xl font-serif font-bold text-accent not-italic">n</span>seen details and a relentless pursuit of perfection.</span>
+            "Arslan is a highly skilled creative professional specializing in visual production.",
+            "Raw cinematic moments are his expertise, communicating emotion in every frame.",
+            "With a soulful approach, he commands cameras with instinctive precision.",
+            "Controlling light and shadow to deliver maximum impact.",
+            "Artistry is his language, speaking fluently through every edit.",
+            "Defined by unseen details and a relentless pursuit of perfection."
         ],
         quote: "Every frame tells a story, every story deserves perfection.",
         signature: "Arslan",
-        accent: "#EDEFF2",
+        accent: "#3CFF8F",
         socials: {
             instagram: "https://www.instagram.com/_arshlan_18?igsh=M205ZGc2aHBxY2F0",
             linkedin: "https://www.linkedin.com/in/adil-choudhary-831a7035a?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
@@ -126,7 +126,12 @@ function FounderCard({ founder, index, isMobile }: { founder: typeof founders[0]
                 >
                     <h2 className="text-5xl sm:text-6xl md:text-[7vw] lg:text-[7.5rem] text-white tracking-tighter leading-[0.85]">
                         <span className="font-universo font-black uppercase">{founder.name}</span> <br />
-                        <span className="block mt-2 md:mt-4 text-4xl md:text-6xl font-siestha normal-case font-light tracking-normal whitespace-nowrap leading-normal text-transparent bg-clip-text bg-gradient-to-r from-[#A8BEA4] via-[#00ff88] to-[#A8BEA4] drop-shadow-[0_0_20px_rgba(0,255,136,0.4)] inline-block px-8 py-8 -mx-8 -my-8">{founder.role}</span>
+                        <span 
+                            className="block mt-2 md:mt-4 text-4xl md:text-6xl font-siestha normal-case font-light tracking-normal whitespace-nowrap leading-normal text-[#3CFF8F] inline-block -rotate-[3deg]"
+                            style={{ textShadow: "0 4px 25px rgba(60,255,143,0.35)" }}
+                        >
+                            {founder.role}
+                        </span>
                     </h2>
                 </motion.div>
 
@@ -135,13 +140,12 @@ function FounderCard({ founder, index, isMobile }: { founder: typeof founders[0]
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.3 }}
-                    className={`space-y-6 max-w-xl ${index % 2 === 0 ? "" : "lg:ml-auto"}`}
+                    className={`space-y-4 max-w-xl ${index % 2 === 0 ? "" : "lg:ml-auto"}`}
                 >
                     {founder.bio.map((p, i) => (
                         <p 
                             key={i} 
-                            className="text-2xl md:text-3xl text-accent leading-[1.8] tracking-wider opacity-90"
-                            style={{ fontFamily: 'var(--font-dancing), cursive' }}
+                            className="text-base sm:text-lg md:text-xl font-sans text-white/80 leading-relaxed font-light"
                         >
                             {p}
                         </p>
@@ -153,12 +157,12 @@ function FounderCard({ founder, index, isMobile }: { founder: typeof founders[0]
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.5 }}
-                    className={`relative p-12 bg-white/[0.01] border border-white/5 rounded-[3.5rem] group overflow-hidden ${isMobile ? 'bg-black/40 backdrop-blur-md' : 'backdrop-blur-3xl'}`}
+                    className={`relative p-8 sm:p-10 bg-white/[0.02] border border-white/10 rounded-3xl group overflow-hidden ${isMobile ? 'bg-black/40 backdrop-blur-md' : 'backdrop-blur-3xl'}`}
                 >
-                    <div className="absolute top-8 left-8 opacity-10 text-accent">
-                        <Quote size={48} strokeWidth={1} />
+                    <div className="absolute top-6 left-6 opacity-20 text-[#3CFF8F]">
+                        <Quote size={36} strokeWidth={1.5} />
                     </div>
-                    <p className="text-2xl md:text-3xl font-serif text-accent italic leading-tight relative z-10 pr-10">
+                    <p className="text-lg sm:text-xl md:text-2xl font-sans text-white/90 italic leading-relaxed relative z-10 pl-6 border-l-2 border-[#3CFF8F]/40">
                         "{founder.quote}"
                     </p>
                 </motion.div>

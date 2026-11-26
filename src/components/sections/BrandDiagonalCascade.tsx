@@ -27,22 +27,22 @@ export const BRANDS: BrandCardData[] = [
         id: "ixora",
         brandName: "Ixora",
         file: "/work/branding/ChatGPT Image Aug 11, 2026, 02_05_38 PM.png",
-        accentColor: "#F59E0B", // Warm Amber Gold
-        tagline: "Haute Parfumerie & Luxury Skincare"
+        accentColor: "#0A46FF", // Electric Blue & Lime Green
+        tagline: "Blue Lime Functional Beverage · Identity & Packaging"
     },
     {
         id: "nexa",
         brandName: "Nexa",
         file: "/work/branding/nexa 2.webp",
-        accentColor: "#E11D48", // Crimson Red
-        tagline: "Visual Architecture & Modernism"
+        accentColor: "#00E5FF", // Electric Cyan & Cobalt
+        tagline: "Spatial Technology & Modernism · Visual Architecture"
     },
     {
         id: "define",
         brandName: "Define",
         file: "/work/branding/define 1.webp",
-        accentColor: "#2563EB", // Electric Cobalt Blue
-        tagline: "Editorial Identity & Typography"
+        accentColor: "#FF5D1C", // Solar Ember & Wine
+        tagline: "Intelligent Assistant & Dynamic Lifestyle"
     },
     {
         id: "verdant-court",

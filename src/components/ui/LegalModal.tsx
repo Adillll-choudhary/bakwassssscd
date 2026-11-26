@@ -87,7 +87,7 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
                                     <h2 className="text-3xl md:text-5xl font-serif font-black text-accent italic tracking-tighter">
                                         {data.title}
                                     </h2>
-                                    <p className="text-xs text-accent uppercase tracking-[0.3em] mt-1">Coldune Studio // Legal Archive</p>
+                                    <p className="text-xs text-accent uppercase tracking-[0.3em] mt-1">Coldune Studio Legal Archive</p>
                                 </div>
                             </div>
                             <button

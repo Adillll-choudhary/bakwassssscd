@@ -170,6 +170,7 @@ export default function RootLayout({
             <main className="min-h-screen relative w-full">
               {children}
             </main>
+            <Footer />
             <BackToTop />
             <GlobalAudio />
           </ErrorBoundary>

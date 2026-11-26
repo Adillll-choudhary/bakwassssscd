@@ -14,7 +14,7 @@ const arjunReels = [
 
 export default function ArjunCaseStudy() {
     return (
-        <section className="bg-[#030305] text-accent min-h-screen relative overflow-hidden font-sans">
+        <section className="bg-[#030305] text-white min-h-screen relative overflow-hidden font-sans">
             {/* FLOATING INSTAGRAM BUTTON */}
             <motion.div 
                 initial={{ opacity: 0, scale: 0.5, x: 100 }}
@@ -26,11 +26,11 @@ export default function ArjunCaseStudy() {
                     href="https://www.instagram.com/arjunfauzdarr?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative flex items-center gap-3 md:gap-4 pl-4 md:pl-6 pr-6 md:pr-8 py-3 md:py-4 bg-white/10 backdrop-blur-3xl border border-white/10 rounded-full hover:bg-accent hover:border-accent hover:scale-105 transition-all duration-500 shadow-2xl"
+                    className="group relative flex items-center gap-3 md:gap-4 pl-4 md:pl-6 pr-6 md:pr-8 py-3 md:py-4 bg-white/10 backdrop-blur-3xl border border-[#3CFF8F]/30 rounded-full hover:bg-[#3CFF8F] hover:border-[#3CFF8F] hover:scale-105 transition-all duration-500 shadow-2xl"
                 >
-                    <div className="absolute inset-0 rounded-full bg-accent/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity" />
-                    <Instagram size={20} className="text-accent group-hover:text-black transition-colors" />
-                    <span className="text-accent font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">Arjun's Live Channel</span>
+                    <div className="absolute inset-0 rounded-full bg-[#3CFF8F]/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity" />
+                    <Instagram size={20} className="text-[#3CFF8F] group-hover:text-black transition-colors" />
+                    <span className="text-[#3CFF8F] font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">Arjun's Live Channel</span>
                 </a>
             </motion.div>
 
@@ -52,18 +52,23 @@ export default function ArjunCaseStudy() {
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent/20 backdrop-blur-xl border border-accent/20 mb-8"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3CFF8F]/10 backdrop-blur-xl border border-[#3CFF8F]/20 mb-8"
                     >
-                        <Zap size={14} className="text-accent animate-pulse" />
-                        <span className="text-accent font-mono text-[10px] tracking-[0.4em] uppercase font-bold">Scaling Influencer Impact</span>
+                        <Zap size={14} className="text-[#3CFF8F] animate-pulse" />
+                        <span className="text-[#3CFF8F] font-mono text-[10px] tracking-[0.4em] uppercase font-bold">Scaling Influencer Impact</span>
                     </motion.div>
                     <motion.h1 
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-7xl md:text-[10rem] font-serif font-black text-accent italic tracking-tighter leading-[0.8] mb-12"
+                        className="text-5xl sm:text-7xl md:text-[7.5rem] lg:text-[9rem] tracking-tight leading-[0.85] mb-12"
                     >
-                        Building a brand <br /> 
-                        <span className="text-accent">people can't ignore</span>
+                        <span className="font-universo font-black uppercase text-white block">Building a brand</span>
+                        <span 
+                            className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block tracking-normal text-6xl sm:text-8xl md:text-[8rem] lg:text-[9.5rem] mt-2 drop-shadow-[0_4px_30px_rgba(60,255,143,0.4)]"
+                            style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
+                        >
+                            people can't ignore
+                        </span>
                     </motion.h1>
 
                     <motion.div
@@ -75,11 +80,10 @@ export default function ArjunCaseStudy() {
                         <Link 
                             href="https://www.instagram.com/arjunfauzdarr?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" 
                             target="_blank"
-                            className="group relative flex items-center justify-center gap-4 px-10 py-5 bg-white/5 backdrop-blur-3xl border border-white/10 rounded-full hover:bg-accent/10 hover:border-accent/40 transition-all duration-300"
+                            className="group relative flex items-center justify-center gap-4 px-10 py-5 bg-[#3CFF8F] text-black font-universo font-black uppercase tracking-[0.2em] rounded-full hover:shadow-[0_0_40px_rgba(60,255,143,0.7)] hover:scale-105 transition-all duration-300 shadow-[0_0_25px_rgba(60,255,143,0.35)]"
                         >
-                            <div className="absolute inset-0 rounded-full bg-accent/5 opacity-0 group-hover:opacity-100 blur-xl transition-opacity" />
-                            <TrendingUp size={20} className="text-accent" />
-                            <span className="text-accent font-mono text-sm tracking-[0.4em] uppercase font-black">Live Growth Channel →</span>
+                            <TrendingUp size={20} className="text-black" />
+                            <span className="text-xs uppercase tracking-[0.25em]">Live Growth Channel <span className="font-sans">→</span></span>
                         </Link>
                     </motion.div>
                 </div>
@@ -91,32 +95,32 @@ export default function ArjunCaseStudy() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                         <div className="space-y-12">
                             <div className="space-y-4">
-                                <span className="text-[10px] text-accent font-mono uppercase tracking-[0.5em] block mb-4">__Client Overview</span>
-                                <p className="text-4xl font-serif font-black text-accent leading-tight pr-12 drop-shadow-xl">
+                                <span className="text-[10px] text-[#3CFF8F] font-mono uppercase tracking-[0.5em] block mb-4">__Client Overview</span>
+                                <p className="text-2xl sm:text-3xl md:text-4xl font-universo font-black uppercase text-white leading-tight pr-12 drop-shadow-xl">
                                     Arjun Fauzdarr is a rising digital creator focused on high-impact storytelling and relatable personal branding.
                                 </p>
                             </div>
                             <div className="space-y-4 border-l-2 border-red-500/30 pl-8 bg-red-500/5 py-4 rounded-r-3xl pr-8">
                                 <span className="text-[10px] text-red-400 font-mono uppercase tracking-[0.5em] block mb-4">__The Problem</span>
-                                <p className="text-xl text-accent leading-relaxed italic">
+                                <p className="text-base sm:text-lg text-white/80 leading-relaxed font-sans font-light">
                                     Arjun had the content but lacked the structural authority. His views were inconsistent, and the brand identity didn't match the quality of his storytelling, leading to missed growth opportunities.
                                 </p>
                             </div>
                         </div>
                         <div className="grid grid-cols-2 gap-8 p-12 bg-white/[0.02] border border-white/5 backdrop-blur-3xl rounded-[3.5rem] shadow-2xl overflow-hidden relative group">
-                            <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <div className="absolute inset-0 bg-[#3CFF8F]/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                             <div className="space-y-2 relative z-10">
-                                <h4 className="text-5xl font-black text-accent tracking-tighter">20K</h4>
-                                <p className="text-[9px] text-accent font-mono uppercase tracking-widest font-bold">Initial Peak Views</p>
+                                <h4 className="text-5xl font-universo font-black text-[#3CFF8F] tracking-tighter">20K</h4>
+                                <p className="text-[9px] text-white/60 font-mono uppercase tracking-widest font-bold">Initial Peak Views</p>
                             </div>
                             <div className="space-y-2 relative z-10">
-                                <h4 className="text-5xl font-black text-red-400 tracking-tighter">Low</h4>
-                                <p className="text-[9px] text-accent font-mono uppercase tracking-widest font-bold">Retention Rate</p>
+                                <h4 className="text-5xl font-universo font-black text-red-400 tracking-tighter">Low</h4>
+                                <p className="text-[9px] text-white/60 font-mono uppercase tracking-widest font-bold">Retention Rate</p>
                             </div>
                             <div className="col-span-2 space-y-4 pt-12 mt-12 border-t border-white/5">
                                 <div className="flex items-center gap-3">
-                                    <Target className="text-accent" size={16} />
-                                    <span className="text-[10px] text-accent font-mono uppercase tracking-[0.4em] font-bold">Objective Set // 1M+ Views</span>
+                                    <Target className="text-[#3CFF8F]" size={16} />
+                                    <span className="text-[10px] text-[#3CFF8F] font-mono uppercase tracking-[0.4em] font-bold">Objective: 1M+ Views</span>
                                 </div>
                             </div>
                         </div>
@@ -125,21 +129,26 @@ export default function ArjunCaseStudy() {
             </section>
 
             {/* 3. STRATEGY & SOLUTION */}
-            <section className="py-24 md:py-40 relative overflow-hidden overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-accent/5 blur-[200px] pointer-events-none" />
+            <section className="py-24 md:py-40 relative overflow-hidden">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-[#3CFF8F]/5 blur-[200px] pointer-events-none" />
                 <div className="container mx-auto px-6 md:px-24 relative z-10">
                     <div className="flex flex-col lg:flex-row gap-24 items-start">
                         <div className="lg:w-1/3">
-                            <h2 className="text-6xl font-serif font-black italic text-accent tracking-tighter mb-8 leading-[0.8]">The <br /> Strategy</h2>
-                            <div className="w-16 h-1 bg-accent mb-12 shadow-[0_0_15px_rgba(172,200,162,0.8)]" />
-                            <p className="text-accent font-mono text-[10px] uppercase tracking-[0.3em] font-bold">System Architecture</p>
+                            <h2 className="text-5xl md:text-7xl font-universo font-black uppercase text-white tracking-tight mb-8 leading-[0.85]">
+                                THE <br /> 
+                                <span className="font-siestha normal-case text-[#3CFF8F] -rotate-[5deg] inline-block ml-1" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
+                                    Strategy
+                                </span>
+                            </h2>
+                            <div className="w-16 h-1 bg-[#3CFF8F] mb-12 shadow-[0_0_15px_rgba(60,255,143,0.8)]" />
+                            <p className="text-white/60 font-mono text-[10px] uppercase tracking-[0.3em] font-bold">System Architecture</p>
                         </div>
                         <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-12">
                             {[
-                                { title: "Algorithmic Precision", desc: "Redefining content hooks and pacing to match audience retention patterns.", icon: <Activity className="text-accent" /> },
-                                { title: "Brand Identity", desc: "Standardizing typography, color palettes, and tone of voice for peak recognition.", icon: <Target className="text-accent" /> },
-                                { title: "Virality Vectors", desc: "Creating conversational content 'hacks' designed for massive shareability.", icon: <Zap className="text-accent" /> },
-                                { title: "Consistency Core", desc: "Implementing a strict production workflow to ensure multi-weekly high-perf releases.", icon: <Target className="text-accent" /> },
+                                { title: "Algorithmic Precision", desc: "Redefining content hooks and pacing to match audience retention patterns.", icon: <Activity className="text-[#3CFF8F]" /> },
+                                { title: "Brand Identity", desc: "Standardizing typography, color palettes, and tone of voice for peak recognition.", icon: <Target className="text-[#3CFF8F]" /> },
+                                { title: "Virality Vectors", desc: "Creating conversational content 'hacks' designed for massive shareability.", icon: <Zap className="text-[#3CFF8F]" /> },
+                                { title: "Consistency Core", desc: "Implementing a strict production workflow to ensure multi-weekly high-perf releases.", icon: <Target className="text-[#3CFF8F]" /> },
                             ].map((item, i) => (
                                 <motion.div 
                                     key={i}
@@ -147,11 +156,11 @@ export default function ArjunCaseStudy() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="p-10 bg-white/[0.03] border border-white/5 hover:border-accent/30 transition-all rounded-[2.5rem] shadow-xl group border-l-[4px] border-l-transparent hover:border-l-accent"
+                                    className="p-10 bg-white/[0.03] border border-white/5 hover:border-[#3CFF8F]/30 transition-all rounded-[2.5rem] shadow-xl group border-l-[4px] border-l-transparent hover:border-l-[#3CFF8F]"
                                 >
                                     <div className="mb-6">{item.icon}</div>
-                                    <h4 className="text-xl font-serif font-black text-accent italic mb-4 tracking-tighter group-hover:text-accent transition-colors">{item.title}</h4>
-                                    <p className="text-sm text-accent leading-relaxed">{item.desc}</p>
+                                    <h4 className="text-lg md:text-xl font-universo font-black uppercase text-white mb-4 tracking-tight group-hover:text-[#3CFF8F] transition-colors">{item.title}</h4>
+                                    <p className="text-sm text-white/70 leading-relaxed font-sans">{item.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
@@ -163,8 +172,10 @@ export default function ArjunCaseStudy() {
             <section className="py-24 md:py-40 bg-black/60 border-y border-white/5">
                 <div className="container mx-auto px-6">
                     <div className="text-center mb-24">
-                        <span className="text-[10px] text-accent font-mono uppercase tracking-[0.5em] block mb-4">__Content Grid</span>
-                        <h2 className="text-6xl font-serif font-black text-accent italic tracking-tighter leading-tight drop-shadow-2xl">Visual Masterpieces</h2>
+                        <span className="text-[10px] text-[#3CFF8F] font-mono uppercase tracking-[0.5em] block mb-4">__Content Grid</span>
+                        <h2 className="text-4xl md:text-6xl font-universo font-black uppercase text-white tracking-tight leading-tight drop-shadow-2xl">
+                            VISUAL <span className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block ml-2" style={{ textShadow: "0 4px 25px rgba(60,255,143,0.35)" }}>Masterpieces</span>
+                        </h2>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-7xl mx-auto">
                         {arjunReels.map((reel, idx) => (
@@ -184,11 +195,11 @@ export default function ArjunCaseStudy() {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover/reel:opacity-100 transition-opacity" />
                                 <div className="absolute bottom-6 left-6 right-6 z-10 flex flex-col gap-2">
-                                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/20 backdrop-blur-xl border border-accent/20 w-fit">
-                                        <Play size={8} className="fill-accent text-accent" />
-                                        <span className="text-[10px] font-bold text-accent font-mono tracking-tighter">{reel.views} Views</span>
+                                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#3CFF8F]/20 backdrop-blur-xl border border-[#3CFF8F]/20 w-fit">
+                                        <Play size={8} className="fill-[#3CFF8F] text-[#3CFF8F]" />
+                                        <span className="text-[10px] font-bold text-[#3CFF8F] font-mono tracking-tighter">{reel.views} Views</span>
                                     </div>
-                                    <p className="text-[10px] text-accent font-medium font-mono uppercase tracking-widest line-clamp-1 opacity-100 translate-y-0 group-hover/reel:translate-y-[-4px] transition-transform">{reel.title}</p>
+                                    <p className="text-[10px] text-white/90 font-medium font-mono uppercase tracking-widest line-clamp-1 opacity-100 translate-y-0 group-hover/reel:translate-y-[-4px] transition-transform">{reel.title}</p>
                                 </div>
                             </motion.div>
                         ))}
@@ -201,33 +212,38 @@ export default function ArjunCaseStudy() {
                 <div className="container mx-auto px-6 md:px-24">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                         <div className="space-y-12">
-                            <h2 className="text-7xl font-serif font-black italic text-accent tracking-tighter leading-[0.85] pr-12 drop-shadow-2xl">Exponential <br /> <span className="text-accent underline decoration-accent/20">Growth Path</span></h2>
-                            <p className="text-xl text-accent font-light max-w-lg leading-relaxed italic border-l-2 border-accent/40 pl-8">
+                            <h2 className="text-5xl md:text-7xl font-universo font-black uppercase text-white tracking-tight leading-[0.85] pr-12 drop-shadow-2xl">
+                                EXPONENTIAL <br /> 
+                                <span className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block ml-1" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
+                                    Growth Path
+                                </span>
+                            </h2>
+                            <p className="text-base sm:text-lg text-white/80 font-sans font-light max-w-lg leading-relaxed border-l-2 border-[#3CFF8F]/40 pl-8">
                                 Within 12 weeks of strategy implementation, metrics surged by over 1000%, transforming a creator into a brand power-house.
                             </p>
                         </div>
                         <div className="p-8 md:p-16 bg-white/[0.03] border border-white/5 backdrop-blur-3xl rounded-[3rem] md:rounded-[4rem] shadow-2xl relative group overflow-hidden text-left">
-                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(172,200,162,0.1),transparent_50%)]" />
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(60,255,143,0.1),transparent_50%)]" />
                             <div className="space-y-8 md:space-y-12 relative z-10">
                                 <div className="flex justify-between items-end">
                                     <div className="space-y-2">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/20 bg-accent/5 backdrop-blur-md mb-4 md:mb-8">
-                                            <Zap size={10} className="text-accent animate-pulse" />
-                                            <span className="text-accent font-mono text-[9px] tracking-[0.4em] uppercase font-bold text-glow">Verified Impact</span>
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#3CFF8F]/20 bg-[#3CFF8F]/5 backdrop-blur-md mb-4 md:mb-8">
+                                            <Zap size={10} className="text-[#3CFF8F] animate-pulse" />
+                                            <span className="text-[#3CFF8F] font-mono text-[9px] tracking-[0.4em] uppercase font-bold text-glow">Verified Impact</span>
                                         </div>
-                                        <p className="text-[10px] text-accent font-mono uppercase tracking-[0.3em] font-bold">Scale Matrix</p>
-                                        <h3 className="text-4xl md:text-6xl font-black text-accent tracking-tighter">10x Engagement</h3>
+                                        <p className="text-[10px] text-white/60 font-mono uppercase tracking-[0.3em] font-bold">Scale Matrix</p>
+                                        <h3 className="text-3xl sm:text-5xl md:text-6xl font-universo font-black text-[#3CFF8F] tracking-tighter">10x Engagement</h3>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-accent text-xl md:text-2xl font-mono font-bold text-glow">7M+ Peak</p>
+                                        <p className="text-[#3CFF8F] text-xl md:text-2xl font-mono font-bold text-glow">7M+ Peak</p>
                                     </div>
                                 </div>
                                 <div className="h-24 md:h-40 w-full relative group-hover/graph:opacity-100 grayscale hover:grayscale-0 transition-all">
                                     <svg width="100%" height="100%" viewBox="0 0 400 100" preserveAspectRatio="none" className="overflow-visible">
                                         <defs>
                                             <linearGradient id="growthGradArjun" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                <stop offset="0%" stopColor="#ACC8A2" stopOpacity="0.2" />
-                                                <stop offset="100%" stopColor="#ACC8A2" stopOpacity="1" />
+                                                <stop offset="0%" stopColor="#3CFF8F" stopOpacity="0.2" />
+                                                <stop offset="100%" stopColor="#3CFF8F" stopOpacity="1" />
                                             </linearGradient>
                                         </defs>
                                         <motion.path 
@@ -240,7 +256,7 @@ export default function ArjunCaseStudy() {
                                             whileInView={{ pathLength: 1 }}
                                             transition={{ duration: 2.5, ease: "easeInOut" }}
                                             viewport={{ once: true }}
-                                            className="drop-shadow-[0_0_20px_rgba(172,200,162,0.8)]"
+                                            className="drop-shadow-[0_0_20px_rgba(60,255,143,0.8)]"
                                         />
                                         {[100, 200, 300, 400].map((x, i) => (
                                             <motion.circle 
@@ -248,7 +264,7 @@ export default function ArjunCaseStudy() {
                                                 cx={x} 
                                                 cy={x === 400 ? 5 : (x === 300 ? 25 : (x === 200 ? 65 : 85))} 
                                                 r={x === 400 ? 6 : 4} 
-                                                fill={i === 3 ? "#ACC8A2" : "rgba(172,200,162,0.4)"} 
+                                                fill={i === 3 ? "#3CFF8F" : "rgba(60,255,143,0.4)"} 
                                                 initial={{ scale: 0 }}
                                                 whileInView={{ scale: 1 }}
                                                 transition={{ delay: 1 + i * 0.4 }}
@@ -257,7 +273,7 @@ export default function ArjunCaseStudy() {
                                         ))}
                                     </svg>
                                 </div>
-                                <div className="flex justify-between text-[10px] font-mono text-accent uppercase tracking-widest font-black border-t border-white/5 pt-8">
+                                <div className="flex justify-between text-[10px] font-mono text-white/60 uppercase tracking-widest font-black border-t border-white/5 pt-8">
                                     <span>Phase 01: 20K - 80K</span>
                                     <span>Phase 02: 7M+ Views</span>
                                 </div>
@@ -283,12 +299,12 @@ export default function ArjunCaseStudy() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1 }}
-                                className="space-y-4 p-8 glass-card border border-white/5 rounded-3xl group hover:border-accent transition-colors"
+                                className="space-y-4 p-8 glass-card border border-white/5 rounded-3xl group hover:border-[#3CFF8F]/40 transition-colors"
                             >
-                                <h4 className="text-5xl font-serif font-black italic text-accent drop-shadow-2xl group-hover:text-accent transition-colors">{stat.val}</h4>
-                                <p className="text-[10px] text-accent font-mono uppercase tracking-widest font-bold">{stat.label}</p>
+                                <h4 className="text-4xl sm:text-5xl font-universo font-black uppercase text-[#3CFF8F] drop-shadow-[0_4px_20px_rgba(60,255,143,0.35)] transition-colors">{stat.val}</h4>
+                                <p className="text-[10px] text-white/80 font-mono uppercase tracking-widest font-bold">{stat.label}</p>
                                 <div className="w-8 h-[1px] bg-white/20 mx-auto" />
-                                <p className="text-xs text-accent">{stat.desc}</p>
+                                <p className="text-xs text-white/60 font-sans">{stat.desc}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -297,7 +313,7 @@ export default function ArjunCaseStudy() {
 
             {/* 7. CTA */}
             <footer className="py-32 md:py-64 relative text-center">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(172,200,162,0.05),transparent_70%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(60,255,143,0.05),transparent_70%)]" />
                 <div className="container mx-auto px-6 relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
@@ -305,14 +321,21 @@ export default function ArjunCaseStudy() {
                         viewport={{ once: true }}
                         className="space-y-12"
                     >
-                        <h3 className="text-5xl md:text-8xl font-serif font-black italic text-accent tracking-tighter leading-tight max-w-4xl mx-auto drop-shadow-2xl">
-                            Let’s build your next <br /> <span className="text-accent underline decoration-accent/20">high-performance digital experience</span>
+                        <h3 className="text-4xl sm:text-6xl md:text-7xl font-universo font-black uppercase text-white tracking-tight leading-tight max-w-4xl mx-auto drop-shadow-2xl">
+                            Lets build your next <br /> 
+                            <span 
+                                className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block tracking-normal text-5xl sm:text-7xl md:text-8xl mt-3"
+                                style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
+                            >
+                                high-performance digital experience
+                            </span>
                         </h3>
-                        <Link href="/#contact" className="inline-flex items-center gap-6 group">
-                            <span className="text-2xl font-serif font-black italic text-accent tracking-tighter group-hover:text-accent transition-colors">Start Project Architecture</span>
-                            <div className="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center group-hover:border-accent transition-all group-hover:scale-110 shadow-xl bg-white/5">
-                                <ArrowRight size={24} className="text-accent group-hover:text-accent transition-colors" />
-                            </div>
+                        <Link 
+                            href="/#contact" 
+                            className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-[#3CFF8F] text-black font-universo font-black uppercase text-xs tracking-[0.2em] shadow-[0_0_35px_rgba(60,255,143,0.4)] hover:shadow-[0_0_50px_rgba(60,255,143,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 group"
+                        >
+                            <span>Start Project Architecture</span>
+                            <ArrowRight size={18} className="transform -rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </Link>
                     </motion.div>
                 </div>
@@ -324,7 +347,7 @@ export default function ArjunCaseStudy() {
                     backdrop-filter: blur(8px);
                 }
                 .text-glow {
-                    text-shadow: 0 0 15px rgba(172, 200, 162, 0.4);
+                    text-shadow: 0 0 15px rgba(60, 255, 143, 0.4);
                 }
             `}</style>
         </section>

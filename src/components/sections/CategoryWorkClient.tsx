@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, Sparkles, X, Brain, Target, Zap, ChevronDown, Activity, TrendingUp, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { workProjects, Project } from "@/data/work";
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -144,6 +144,7 @@ const StorySection = ({ item, index }: { item: Project, index: number }) => {
 
 export default function CategoryWorkClient() {
     const params = useParams();
+    const searchParams = useSearchParams();
     const [mounted, setMounted] = useState(false);
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
@@ -151,7 +152,11 @@ export default function CategoryWorkClient() {
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true);
-    }, []);
+        const brandQuery = searchParams?.get("brand");
+        if (brandQuery) {
+            setSelectedBrand(brandQuery);
+        }
+    }, [searchParams]);
 
     const categorySlug = (params?.category as string) || "";
     const isAI = categorySlug === "ai-content";

@@ -212,11 +212,12 @@ function Card3D({
         >
             <a 
                 href={project.link || "#"}
-                target={project.link ? "_blank" : undefined}
+                target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => {
-                    onSelect();
-                    if (!project.link) e.preventDefault();
+                    setTimeout(() => {
+                        onSelect();
+                    }, 50);
                 }}
                 title={`Visit ${project.title}`}
                 className={`block relative w-[210px] sm:w-[250px] md:w-[285px] aspect-[3/4.2] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#121212] transition-all duration-300 cursor-pointer ${
@@ -239,19 +240,22 @@ function Card3D({
                     }}
                 />
 
-                {/* Hover Quick Visit Pill Indicator */}
-                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 pointer-events-none">
-                    <span className="bg-white/95 text-black px-3.5 py-1.5 rounded-full font-bold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow-2xl group-hover:scale-110 transition-transform">
+                {/* Hover Quick Visit Badge */}
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 pointer-events-none">
+                    <span className="bg-white/95 text-black px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-2xl group-hover:scale-105 transition-transform">
                         <span>Visit Site</span>
-                        <ArrowUpRight size={13} className="stroke-[2.5]" />
+                        <ArrowUpRight size={14} className="stroke-[2.5]" />
                     </span>
                 </div>
 
-                {/* Bottom Card Title Overlay: Tight gradient at base only for text readability without obscuring image */}
-                <div className="absolute bottom-0 inset-x-0 h-16 p-3 sm:p-3.5 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end text-white pointer-events-none">
-                    <h3 className="text-xs font-universo font-black uppercase tracking-tight text-white line-clamp-1 drop-shadow-md">
-                        {project.title}
+                {/* Bottom Card Title Overlay: Matches the Firma / Law firm editorial reference */}
+                <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 bg-gradient-to-t from-black/95 via-black/50 to-transparent flex flex-col justify-end text-white pointer-events-none">
+                    <h3 className="text-sm font-sans font-semibold text-white tracking-tight line-clamp-1 drop-shadow-md">
+                        {project.brand || project.title}
                     </h3>
+                    <p className="text-[11px] text-white/60 font-sans tracking-normal line-clamp-1">
+                        {project.category || "Digital Architecture"}
+                    </p>
                 </div>
             </a>
         </motion.div>
@@ -404,30 +408,36 @@ export default function FeaturedWebsites({ projects }: FeaturedWebsitesProps) {
 
 
 
-                {/* 5. CENTERED "VISIT WEBSITE" BUTTON */}
-                <div className="relative z-40 w-full flex items-center justify-center pointer-events-none pb-2 sm:pb-4 pt-1">
+                {/* 5. EDITORIAL TEXT LOCKUP (EXACT MATCH TO REFERENCE IMAGE: Title + Category, Clickable) */}
+                <div className="relative z-40 w-full flex items-center justify-center pb-3 sm:pb-6 pt-1">
                     <div className="pointer-events-auto">
-                        <a
-                            href={activeProject?.link || "#"}
-                            target={activeProject?.link ? "_blank" : undefined}
-                            rel="noopener noreferrer"
-                            className="bg-black/75 hover:bg-black/95 backdrop-blur-2xl border border-white/20 hover:border-[#3CFF8F]/70 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full flex items-center gap-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(60,255,143,0.18)] hover:shadow-[0_0_35px_rgba(60,255,143,0.45)] hover:scale-105 transition-all group active:scale-95 cursor-pointer"
-                        >
-                            <span className="relative flex h-2.5 w-2.5">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3CFF8F] opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#3CFF8F]" />
-                            </span>
-                            <span className="text-xs sm:text-sm font-universo font-black uppercase tracking-wider text-white group-hover:text-[#3CFF8F] transition-colors">
-                                Visit Website
-                            </span>
-                            <span className="text-white/30 hidden sm:inline">|</span>
-                            <span className="text-[11px] sm:text-xs text-white/70 font-medium tracking-wide truncate max-w-[160px] sm:max-w-[220px]">
-                                {activeProject?.brand || activeProject?.title || "Explore Project"}
-                            </span>
-                            <div className="w-7 h-7 rounded-full bg-white/10 group-hover:bg-[#3CFF8F] flex items-center justify-center text-white/80 group-hover:text-black transition-all ml-1">
-                                <ArrowUpRight size={15} className="stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                            </div>
-                        </a>
+                        <AnimatePresence mode="wait">
+                            <motion.a
+                                key={activeProject?.id || activeProject?.title}
+                                href={activeProject?.link || "#"}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                                title={`Visit ${activeProject?.title}`}
+                                className="group flex flex-col items-center justify-center text-center cursor-pointer select-none py-1 px-6 transition-transform duration-300 hover:scale-105"
+                            >
+                                <div className="flex items-center gap-1.5">
+                                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-sans font-semibold text-white tracking-tight group-hover:text-[#3CFF8F] transition-colors drop-shadow-[0_2px_15px_rgba(0,0,0,0.95)]">
+                                        {activeProject?.brand || activeProject?.title}
+                                    </h2>
+                                    <ArrowUpRight 
+                                        size={18} 
+                                        className="text-white/40 group-hover:text-[#3CFF8F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all opacity-0 group-hover:opacity-100" 
+                                    />
+                                </div>
+                                <p className="text-xs sm:text-sm text-white/60 group-hover:text-white/80 font-sans tracking-normal mt-0.5 transition-colors drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                                    {activeProject?.category || "Digital Architecture"}
+                                </p>
+                            </motion.a>
+                        </AnimatePresence>
                     </div>
                 </div>
             </div>

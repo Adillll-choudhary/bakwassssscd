@@ -13,7 +13,7 @@ const bimbraVisuals = [
 
 export default function BimbraCaseStudy() {
     return (
-        <section className="bg-[#030305] text-accent min-h-screen relative overflow-hidden font-sans">
+        <section className="bg-[#030305] text-white min-h-screen relative overflow-hidden font-sans">
             {/* FLOATING INSTAGRAM BUTTON */}
             <motion.div 
                 initial={{ opacity: 0, scale: 0.5, x: 100 }}
@@ -25,11 +25,11 @@ export default function BimbraCaseStudy() {
                     href="https://www.instagram.com/bimbra4x4?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative flex items-center gap-3 md:gap-4 pl-4 md:pl-6 pr-6 md:pr-8 py-3 md:py-4 bg-white/10 backdrop-blur-3xl border border-white/20 rounded-full hover:bg-orange-600 hover:border-orange-600 hover:scale-105 transition-all duration-500 shadow-2xl"
+                    className="group relative flex items-center gap-3 md:gap-4 pl-4 md:pl-6 pr-6 md:pr-8 py-3 md:py-4 bg-white/10 backdrop-blur-3xl border border-[#3CFF8F]/30 rounded-full hover:bg-[#3CFF8F] hover:border-[#3CFF8F] hover:scale-105 transition-all duration-500 shadow-2xl"
                 >
-                    <div className="absolute inset-0 rounded-full bg-orange-600/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity" />
-                    <Instagram size={20} className="text-accent group-hover:text-black transition-colors" />
-                    <span className="text-accent font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">Bimbra's Live Channel</span>
+                    <div className="absolute inset-0 rounded-full bg-[#3CFF8F]/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity" />
+                    <Instagram size={20} className="text-[#3CFF8F] group-hover:text-black transition-colors" />
+                    <span className="text-[#3CFF8F] font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">Bimbra's Live Channel</span>
                 </a>
             </motion.div>
 
@@ -53,20 +53,25 @@ export default function BimbraCaseStudy() {
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange-600/20 backdrop-blur-xl border border-orange-600/30 mb-8"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3CFF8F]/10 backdrop-blur-xl border border-[#3CFF8F]/30 mb-8"
                     >
-                        <Car size={14} className="text-orange-500 animate-pulse" />
-                        <span className="text-orange-500 font-mono text-[10px] tracking-[0.4em] uppercase font-bold">Automotive Excellence</span>
+                        <Car size={14} className="text-[#3CFF8F] animate-pulse" />
+                        <span className="text-[#3CFF8F] font-mono text-[10px] tracking-[0.4em] uppercase font-bold">Automotive Excellence</span>
                     </motion.div>
                     <motion.h1 
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-7xl md:text-[12rem] font-serif font-black text-accent italic tracking-tighter leading-[0.75] mb-12 drop-shadow-2xl"
+                        className="text-5xl sm:text-7xl md:text-[7.5rem] lg:text-[9.5rem] tracking-tight leading-[0.82] mb-12 drop-shadow-2xl"
                     >
-                        Engineering a <br /> 
-                        <span className="text-accent">Premium Presence</span>
+                        <span className="font-universo font-black uppercase text-white block">Engineering a</span>
+                        <span 
+                            className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block tracking-normal text-6xl sm:text-8xl md:text-[8rem] lg:text-[10rem] mt-2 drop-shadow-[0_4px_30px_rgba(60,255,143,0.4)]"
+                            style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
+                        >
+                            Premium Presence
+                        </span>
                     </motion.h1>
-                    <p className="text-accent font-mono text-xs uppercase tracking-[0.5em] font-black">Performance built. Digitalized.</p>
+                    <p className="text-[#3CFF8F] font-mono text-xs uppercase tracking-[0.4em] font-bold">Performance built. Digitalized.</p>
                 </div>
             </header>
 
@@ -76,29 +81,29 @@ export default function BimbraCaseStudy() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
                         <div className="space-y-12">
                             <div className="space-y-4">
-                                <span className="text-[10px] text-accent font-mono uppercase tracking-[0.5em] block mb-4">__Client Core</span>
-                                <p className="text-5xl font-serif font-black text-accent italic tracking-tighter leading-tight pr-12">
-                                    Bimbra 4x4 is India’s leading name in premium off-road vehicle modifications and custom builds.
+                                <span className="text-[10px] text-[#3CFF8F] font-mono uppercase tracking-[0.5em] block mb-4">__Client Core</span>
+                                <p className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-white leading-tight pr-12">
+                                    Bimbra 4x4 is India&apos;s leading name in premium off-road vehicle modifications and custom builds.
                                 </p>
                             </div>
-                            <p className="text-xl text-accent leading-relaxed italic border-l-2 border-orange-500/20 pl-8 font-light">
+                            <p className="text-base sm:text-lg text-white/80 leading-relaxed font-sans font-light border-l-2 border-[#3CFF8F]/40 pl-8">
                                 Specializing in Mahindra Thar, Toyota Hilux, and off-road engineering, they turn stock vehicles into legendary performance machines.
                             </p>
                         </div>
-                        <div className="space-y-12 p-12 bg-white/[0.03] border border-white/5 backdrop-blur-3xl rounded-[4rem] group hover:border-orange-600/20 transition-all">
+                        <div className="space-y-12 p-12 bg-white/[0.03] border border-white/5 backdrop-blur-3xl rounded-[4rem] group hover:border-[#3CFF8F]/30 transition-all">
                             <div className="space-y-4">
-                                <span className="text-[10px] text-orange-500 font-mono uppercase tracking-[0.5em] block mb-4 font-black">__Critical Friction</span>
-                                <h4 className="text-3xl font-serif font-black text-accent italic tracking-tighter">The Visual Disconnect</h4>
-                                <p className="text-accent text-lg leading-relaxed">
-                                    Despite world-class engineering, their digital visuals didn't command premium authority. Low-res content and inconsistent storytelling were diluted the perceived value of their high-end custom builds.
+                                <span className="text-[10px] text-[#3CFF8F] font-mono uppercase tracking-[0.5em] block mb-4 font-black">__Critical Friction</span>
+                                <h4 className="text-2xl md:text-3xl font-universo font-black uppercase text-white tracking-tight">The Visual Disconnect</h4>
+                                <p className="text-white/70 text-base leading-relaxed font-sans">
+                                    Despite world-class engineering, their digital visuals didn't command premium authority. Low-res content and inconsistent storytelling diluted the perceived value of their high-end custom builds.
                                 </p>
                             </div>
                             <div className="flex flex-col gap-6 pt-12 border-t border-white/5">
                                 <div className="flex items-center gap-4">
                                     <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-                                        <Zap size={14} className="text-orange-500" />
+                                        <Zap size={14} className="text-[#3CFF8F]" />
                                     </div>
-                                    <span className="text-[10px] text-accent font-mono uppercase tracking-[0.2em] font-bold">Goal: Command Premium Pricing Recognition</span>
+                                    <span className="text-[10px] text-[#3CFF8F] font-mono uppercase tracking-[0.2em] font-bold">Goal: Command Premium Pricing Recognition</span>
                                 </div>
                             </div>
                         </div>
@@ -108,13 +113,16 @@ export default function BimbraCaseStudy() {
 
             {/* 3. STRATEGY & SOLUTION */}
             <section className="py-24 md:py-40 relative">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,165,0,0.03),transparent_60%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(60,255,143,0.03),transparent_60%)]" />
                 <div className="container mx-auto px-6 md:px-24">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-16 items-start">
                         <div className="space-y-8">
-                            <div className="w-12 h-1 bg-orange-600 mb-8 shadow-[0_0_15px_rgba(255,165,0,0.4)]" />
-                            <h2 className="text-5xl font-serif font-black italic text-accent tracking-tighter leading-none pr-12">The <br /> Visual <br /> Engineering</h2>
-                            <p className="text-sm text-accent font-mono tracking-widest uppercase">Systematic Strategy // 02</p>
+                            <div className="w-12 h-1 bg-[#3CFF8F] mb-8 shadow-[0_0_15px_rgba(60,255,143,0.6)]" />
+                            <h2 className="text-4xl md:text-6xl font-universo font-black uppercase text-white tracking-tight leading-none pr-12">
+                                THE <br /> VISUAL <br /> 
+                                <span className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block" style={{ textShadow: "0 4px 25px rgba(60,255,143,0.4)" }}>Engineering</span>
+                            </h2>
+                            <p className="text-xs text-white/60 font-mono tracking-widest uppercase">Systematic Strategy 02</p>
                         </div>
                         <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
                             {[
@@ -239,25 +247,30 @@ export default function BimbraCaseStudy() {
                                     </div>
                                     <div className="grid grid-cols-3 gap-4 border-t border-white/5 pt-8">
                                         <div className="text-center group-hover:scale-110 transition-transform">
-                                            <p className="text-[9px] text-accent font-mono uppercase mb-2">Awareness</p>
-                                            <p className="text-accent font-black text-xl tracking-tighter">High</p>
+                                            <p className="text-[9px] text-white/60 font-mono uppercase mb-2">Awareness</p>
+                                            <p className="text-[#3CFF8F] font-universo font-black text-xl tracking-tighter">High</p>
                                         </div>
                                         <div className="text-center group-hover:scale-110 transition-transform">
-                                            <p className="text-[9px] text-accent font-mono uppercase mb-2">Perception</p>
-                                            <p className="text-orange-500 font-black text-xl tracking-tighter">Premium+</p>
+                                            <p className="text-[9px] text-white/60 font-mono uppercase mb-2">Perception</p>
+                                            <p className="text-[#3CFF8F] font-universo font-black text-xl tracking-tighter">Premium+</p>
                                         </div>
                                         <div className="text-center group-hover:scale-110 transition-transform">
-                                            <p className="text-[9px] text-accent font-mono uppercase mb-2">Conversion</p>
-                                            <p className="text-accent font-black text-xl tracking-tighter">Surge</p>
+                                            <p className="text-[9px] text-white/60 font-mono uppercase mb-2">Conversion</p>
+                                            <p className="text-[#3CFF8F] font-universo font-black text-xl tracking-tighter">Surge</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div className="space-y-12 order-1 lg:order-2">
-                            <h2 className="text-6xl md:text-8xl font-serif font-black italic text-accent tracking-tighter leading-[0.8] pr-12 drop-shadow-2xl">Perception <br /> <span className="text-orange-600">Re-Engineered</span></h2>
+                            <h2 className="text-5xl md:text-7xl font-universo font-black uppercase text-white tracking-tight leading-[0.85] pr-12 drop-shadow-2xl">
+                                PERCEPTION <br /> 
+                                <span className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block" style={{ textShadow: "0 4px 25px rgba(60,255,143,0.4)" }}>
+                                    Re-Engineered
+                                </span>
+                            </h2>
                             <div className="space-y-6 max-w-lg">
-                                <p className="text-xl text-accent leading-relaxed italic border-l-2 border-white/10 pl-8">
+                                <p className="text-base sm:text-lg text-white/80 leading-relaxed font-sans font-light border-l-2 border-[#3CFF8F]/40 pl-8">
                                     Metrics went beyond views—the quality of inquiries shifted from "cheap fixes" to "high-end turn-key builds", validating the cinematic visual strategy.
                                 </p>
                             </div>
@@ -283,9 +296,9 @@ export default function BimbraCaseStudy() {
                                 transition={{ delay: i * 0.15 }}
                                 className="space-y-6"
                             >
-                                <div className="text-orange-600 font-mono text-[10px] uppercase tracking-[0.4em] font-black">{stat.label}</div>
-                                <h4 className="text-6xl font-serif font-black italic text-accent tracking-tighter">{stat.val}</h4>
-                                <p className="text-xs text-accent font-light max-w-[200px] mx-auto">{stat.desc}</p>
+                                <div className="text-[#3CFF8F] font-mono text-[10px] uppercase tracking-[0.4em] font-black">{stat.label}</div>
+                                <h4 className="text-4xl sm:text-5xl md:text-6xl font-universo font-black uppercase text-white tracking-tighter drop-shadow-[0_4px_20px_rgba(60,255,143,0.35)]">{stat.val}</h4>
+                                <p className="text-xs text-white/60 font-sans max-w-[200px] mx-auto">{stat.desc}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -294,7 +307,7 @@ export default function BimbraCaseStudy() {
 
             {/* 7. CTA */}
             <footer className="py-32 md:py-64 relative text-center">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,165,0,0.03),transparent_70%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(60,255,143,0.05),transparent_70%)]" />
                 <div className="container mx-auto px-6 relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
@@ -302,14 +315,21 @@ export default function BimbraCaseStudy() {
                         viewport={{ once: true }}
                         className="space-y-12"
                     >
-                        <h3 className="text-5xl md:text-[7rem] font-serif font-black italic text-accent tracking-tighter leading-[0.85] max-w-5xl mx-auto drop-shadow-3xl">
-                            Let’s build your next <br /> <span className="text-orange-600 underline decoration-orange-600/20">high-performance digital experience</span>
+                        <h3 className="text-4xl sm:text-6xl md:text-7xl font-universo font-black uppercase text-white tracking-tight leading-tight max-w-4xl mx-auto drop-shadow-2xl">
+                            Lets build your next <br /> 
+                            <span 
+                                className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block tracking-normal text-5xl sm:text-7xl md:text-8xl mt-3"
+                                style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
+                            >
+                                high-performance digital experience
+                            </span>
                         </h3>
-                        <Link href="/#contact" className="inline-flex items-center gap-6 group pt-12">
-                            <span className="text-2xl font-serif font-black italic text-accent tracking-tighter group-hover:text-orange-500 transition-colors">Initiate Architecture</span>
-                            <div className="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center group-hover:border-orange-500 transition-all group-hover:scale-110 shadow-3xl bg-orange-600/5">
-                                <ArrowRight size={28} className="text-accent group-hover:text-orange-500 transition-colors" />
-                            </div>
+                        <Link 
+                            href="/#contact" 
+                            className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-[#3CFF8F] text-black font-universo font-black uppercase text-xs tracking-[0.2em] shadow-[0_0_35px_rgba(60,255,143,0.4)] hover:shadow-[0_0_50px_rgba(60,255,143,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 group pt-4"
+                        >
+                            <span>Initiate Architecture</span>
+                            <ArrowRight size={18} className="transform -rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </Link>
                     </motion.div>
                 </div>

@@ -21,7 +21,10 @@ export default function SelvareCaseStudy({
     onBack, 
     onSelectBrand 
 }: SelvareCaseStudyProps) {
-    const brandData = BRAND_STUDIES[brandName] || BRAND_STUDIES["Selvare"];
+    const lookupKey = Object.keys(BRAND_STUDIES).find(
+        (k) => k.toLowerCase() === brandName.toLowerCase()
+    ) || "Selvare";
+    const brandData = BRAND_STUDIES[lookupKey] || BRAND_STUDIES["Selvare"];
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
     const activeImage = lightboxIndex !== null && brandData.gallery[lightboxIndex] 

@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -10,22 +10,22 @@ const caseStudies = [
     {
         id: "bimbra-4x4",
         title: "Bimbra 4x4",
-        category: "Automotive Branding",
+        category: "Automotive Presence",
         description: "Engineering a premium automotive presence through high-impact digital experiences. We transformed product visuals into a trust-building performance engine.",
         link: "/case-studies/bimbra-4x4",
         image: "/case-studies/bimbra/b-2.webp",
         color: "from-white/10 to-white/5",
-        accent: "text-accent"
+        accent: "text-[#3CFF8F]"
     },
     {
         id: "arjun-fauzdarr",
         title: "Arjun Fauzdarr",
-        category: "Personal Branding",
+        category: "Personal Brand & Media",
         description: "From raw content to 18M+ views. We engineered a personal brand narrative that focuses on high-retention storytelling and authoritative presence.",
         link: "/case-studies/arjun-fauzdarr",
         image: "/case-studies/arjun/reel-4.webp",
-        color: "from-accent/20 to-accent/5",
-        accent: "text-accent"
+        color: "from-[#3CFF8F]/20 to-[#3CFF8F]/5",
+        accent: "text-[#3CFF8F]"
     }
 ];
 
@@ -145,28 +145,35 @@ function ProjectCard({ study, index }: { study: any, index: number }) {
                 </div>
 
                 {/* Content Overlay */}
-                <div className="absolute inset-0 z-20 p-10 md:p-16 flex flex-col justify-end bg-gradient-to-t from-[#030305]/80 via-transparent to-transparent">
-                    {/* Reveal on Hover Elements */}
-                    <div className="mb-8 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100">
-                        <div className="w-12 h-px bg-[#3CFF8F] mb-6" />
+                <div className="absolute inset-0 z-20 p-8 sm:p-10 md:p-14 flex flex-col justify-end bg-gradient-to-t from-[#020202] via-[#020202]/60 to-transparent">
+                    {/* Category */}
+                    <div className="mb-3">
+                        <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-white/60 font-bold">
+                            {study.category}
+                        </span>
                     </div>
 
-                    <h3 className="text-5xl md:text-7xl font-serif font-black text-accent italic mb-6 tracking-tighter leading-none group-hover:text-[#3CFF8F] transition-colors duration-700">
+                    {/* Signature Script Title */}
+                    <h3 
+                        className="text-4xl sm:text-5xl md:text-6xl font-siestha normal-case text-[#3CFF8F] mb-4 -rotate-[2deg] tracking-tight leading-none drop-shadow-[0_4px_25px_rgba(60,255,143,0.35)] transition-transform duration-500 group-hover:scale-105 origin-left inline-block"
+                        style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
+                    >
                         {study.title}
                     </h3>
                     
-                    <p className="text-accent text-lg md:text-xl mb-10 max-w-sm font-light leading-relaxed transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-200">
+                    {/* Description - always visible, beautifully styled */}
+                    <p className="text-white/80 text-xs sm:text-sm md:text-base font-sans font-normal leading-relaxed mb-8 max-w-md group-hover:text-white transition-colors duration-500">
                         {study.description}
                     </p>
                     
-                    <div className="flex items-center gap-6 group/btn">
-                        <div className="relative">
-                            <div className="absolute inset-0 bg-[#3CFF8F] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-700" />
-                            <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-[#3CFF8F] group-hover:border-[#3CFF8F] transition-all duration-700 relative z-10">
-                                <ArrowRight size={24} className="text-accent group-hover:text-black transform -rotate-45 transition-all duration-500 group-hover:scale-110" />
-                            </div>
+                    {/* High-Impact CTA Button */}
+                    <div className="flex items-center gap-4 group/btn">
+                        <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#3CFF8F] text-black flex items-center justify-center shadow-[0_0_25px_rgba(60,255,143,0.4)] group-hover:shadow-[0_0_40px_rgba(60,255,143,0.8)] group-hover:scale-110 transition-all duration-500">
+                            <ArrowUpRight size={22} strokeWidth={2.5} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
-                        <span className="text-xs font-bold uppercase tracking-[0.3em] text-accent group-hover:text-accent transition-all duration-500">Launch Project</span>
+                        <span className="font-universo font-black text-xs md:text-sm uppercase tracking-[0.25em] text-white group-hover:text-[#3CFF8F] transition-colors duration-300">
+                            Launch Project
+                        </span>
                     </div>
                 </div>
 

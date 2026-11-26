@@ -51,7 +51,7 @@ export default function NotFound() {
                 >
                     <AlertTriangle className="text-accent" size={20} />
                     <span className="font-mono text-accent text-xs tracking-[0.3em] uppercase">
-                        System Malfunction // Void Detected
+                        Page Not Found
                     </span>
                 </motion.div>
 
@@ -89,7 +89,7 @@ export default function NotFound() {
             {/* 4. Footer Code */}
             <div className="absolute bottom-10 left-0 w-full text-center">
                 <p className="font-mono text-[10px] text-accent tracking-[0.3em]">
-                    ERR_CODE: 404_NOT_FOUND // COLDUNE_SYS_V.1.0
+                    ERROR 404: PAGE NOT FOUND
                 </p>
             </div>
 

@@ -249,9 +249,9 @@ export const BRAND_STUDIES: Record<string, BrandStudyData> = {
         scriptSubtitle: "Radiance",
         category: "Haute Parfumerie and Skincare",
         heroImage: "/work/branding/ChatGPT Image Aug 11, 2026, 02_05_38 PM.png",
-        accentColor: "#F59E0B",
+        accentColor: "#0A46FF",
         projectType: "Luxury Brand Identity",
-        typography: "Canela and Neue Haas Grotesk",
+        typography: "Montserrat Bold and Montserrat Regular",
         discipline: "Visual Identity, Packaging and Editorial",
         curationCount: "14 Curated Assets",
         chapter1Title: "Sensory Radiance and Botanical ",
@@ -278,11 +278,11 @@ export const BRAND_STUDIES: Record<string, BrandStudyData> = {
             }
         ],
         palette: [
-            { name: "Amber Gold", hex: "#F59E0B", textDark: false },
-            { name: "Solar Cream", hex: "#FFFBEB", textDark: true },
-            { name: "Warm Ochre", hex: "#D97706", textDark: false },
-            { name: "Velvet Bronze", hex: "#78350F", textDark: false },
-            { name: "Noir Obsidian", hex: "#0F0F11", textDark: false }
+            { name: "Electric Blue", hex: "#0A46FF", textDark: false },
+            { name: "Lime Green", hex: "#A8FF00", textDark: true },
+            { name: "Cream", hex: "#FAF5EF", textDark: true },
+            { name: "Deep Navy", hex: "#0B1B3D", textDark: false },
+            { name: "Pure White", hex: "#FFFFFF", textDark: true }
         ],
         services: [
             "Brand Strategy",
@@ -407,40 +407,40 @@ export const BRAND_STUDIES: Record<string, BrandStudyData> = {
         scriptSubtitle: "Modernism",
         category: "Haute Couture and Architectural Design",
         heroImage: "/work/branding/nexa 2.webp",
-        accentColor: "#E11D48",
-        projectType: "Contemporary Fashion Identity",
+        accentColor: "#00E5FF",
+        projectType: "Spatial Technology & Modernism",
         typography: "Monument Grotesk and Soehne",
-        discipline: "Art Direction, Lookbook and Digital",
+        discipline: "Art Direction, Spatial and Digital",
         curationCount: "14 Curated Assets",
         chapter1Title: "Monolithic Geometry and Structural ",
         chapter1ScriptWord: "Precision",
-        chapter1Paragraph1: "NEXA represents the intersection of avant-garde visual architecture and structural minimalism. Engineered for modern design movements, the brand combines sharp geometric silhouettes, stark crimson contrast, and cinematic high-fashion editorial production.",
-        chapter1Paragraph2: "To craft a commanding visual language that feels architectural, sharp, and uncompromising. Designed to stand out in high-fashion galleries, runway lookbooks, and modern spatial installations.",
+        chapter1Paragraph1: "NEXA represents the intersection of avant-garde visual architecture and structural minimalism. Engineered for modern design movements, the brand combines sharp geometric silhouettes, electric cyan contrast, and cinematic spatial editorial production.",
+        chapter1Paragraph2: "To craft a commanding visual language that feels architectural, sharp, and uncompromising. Designed to stand out in digital installations, modern spatial architectures, and global exhibition touchpoints.",
         chapter2Title: "Structural Tension and Kinetic ",
         chapter2ScriptWord: "Motion",
         pillars: [
             {
                 number: "01",
                 title: "Architectural",
-                description: "Bold monolithic proportions, hard-edge shadows, and geometric structure framing high-fashion garments."
+                description: "Bold monolithic proportions, hard-edge shadows, and geometric structure framing spatial installations."
             },
             {
                 number: "02",
                 title: "Kinetic",
-                description: "Dynamic lookbook compositions, flowing technical fabrics, and sharp focal depth capturing motion."
+                description: "Dynamic compositions, fluid digital ribbons, and sharp focal depth capturing motion."
             },
             {
                 number: "03",
                 title: "Brutalist",
-                description: "Stark negative space, hyper-legible modernist type, and electric crimson accentuation."
+                description: "Stark negative space, hyper-legible modernist type, and electric cyan accentuation."
             }
         ],
         palette: [
-            { name: "Crimson Red", hex: "#E11D48", textDark: false },
-            { name: "Pure Obsidian", hex: "#0A0A0C", textDark: false },
-            { name: "Graphite Mist", hex: "#27272A", textDark: false },
-            { name: "Titanium White", hex: "#F4F4F5", textDark: true },
-            { name: "Deep Carbon", hex: "#18181B", textDark: false }
+            { name: "Electric Cyan", hex: "#00E5FF", textDark: true },
+            { name: "Cobalt Blue", hex: "#1060E0", textDark: false },
+            { name: "Primary Navy", hex: "#111A37", textDark: false },
+            { name: "Jet Carbon", hex: "#0B0C10", textDark: false },
+            { name: "Pure White", hex: "#FFFFFF", textDark: true }
         ],
         services: [
             "Brand Strategy",
@@ -561,44 +561,44 @@ export const BRAND_STUDIES: Record<string, BrandStudyData> = {
         id: "define",
         brandName: "Define",
         title: "DEFINE",
-        subtitlePrefix: "Editorial Rigor and",
-        scriptSubtitle: "Typography",
-        category: "Editorial Identity and Studio",
+        subtitlePrefix: "Transform Your Today · Define Your",
+        scriptSubtitle: "Future",
+        category: "Intelligent Personal Assistant & Lifestyle",
         heroImage: "/work/branding/define 1.webp",
-        accentColor: "#2563EB",
-        projectType: "Studio Identity and Art Direction",
-        typography: "Editorial New and Plain",
-        discipline: "Publications, Packaging and Web",
+        accentColor: "#FF5D1C",
+        projectType: "Executive AI Product Identity",
+        typography: "Swiss Neo-Grotesk and Plain",
+        discipline: "Digital Product, Brand Identity and Packaging",
         curationCount: "7 Curated Assets",
-        chapter1Title: "Typographic Discipline and Contemporary ",
-        chapter1ScriptWord: "Form",
-        chapter1Paragraph1: "DEFINE is an editorial collective and design atelier founded on typographic restraint and tactile publication craft. Built around high-contrast cobalt blue anchors and monochrome magazine layouts, DEFINE explores how deliberate typesetting transforms visual perception.",
-        chapter1Paragraph2: "To elevate print and digital publishing into a high-art discipline. Balancing strict Swiss grid systems with spontaneous micro-typography, textured paper finishes, and tactile foil details.",
-        chapter2Title: "Monochrome Clarity and Electric ",
-        chapter2ScriptWord: "Contrast",
+        chapter1Title: "Transform Your Today, Define Your ",
+        chapter1ScriptWord: "Future",
+        chapter1Paragraph1: "DEFINE is an intelligent personal assistant, meticulously designed to support business owners and individuals in their pursuit of success. Seamlessly managing tasks, delivering personalized insights, and adapting to dynamic lifestyles, Define modernizes smart living through innovation and adaptability.",
+        chapter1Paragraph2: "To balance modular Swiss grid systems with ambient ember gradients, deep crimson shadows, and high-performance digital clarity across personal mobile interfaces and tactile print touchpoints.",
+        chapter2Title: "Swiss Grid Systems and Fluid ",
+        chapter2ScriptWord: "Warmth",
         pillars: [
             {
                 number: "01",
-                title: "Typographic",
-                description: "Rigorous Swiss grids, oversized glyphs, and micro-annotated margin systems creating editorial rhythm."
+                title: "Innovation",
+                description: "Embracing cutting-edge technology to continuously evolve and deliver state-of-the-art intelligent solutions."
             },
             {
                 number: "02",
-                title: "Tactile",
-                description: "Heavy cotton paper stock, blind debossing, and foil-stamped publication covers crafted for physical touch."
+                title: "Swiss Grids",
+                description: "Modular editorial architectures and precision mathematical layouts engineered for effortless mobile productivity."
             },
             {
                 number: "03",
-                title: "Electric",
-                description: "Shocking cobalt blue accents cutting through monochromatic black and white editorial clarity."
+                title: "Fluid Warmth",
+                description: "Radiant ember glows and rich crimson gradients bridging human warmth with computational precision."
             }
         ],
         palette: [
-            { name: "Electric Cobalt", hex: "#2563EB", textDark: false },
-            { name: "Chalk White", hex: "#FAFAFA", textDark: true },
-            { name: "Deep Charcoal", hex: "#18181B", textDark: false },
-            { name: "Slate Gray", hex: "#64748B", textDark: false },
-            { name: "Pitch Black", hex: "#050505", textDark: false }
+            { name: "Solar Ember", hex: "#FF5D1C", textDark: true },
+            { name: "Sunset Coral", hex: "#E47A46", textDark: false },
+            { name: "Crimson Wine", hex: "#791632", textDark: false },
+            { name: "Midnight Plum", hex: "#240813", textDark: false },
+            { name: "Warm Cream", hex: "#FAF5F0", textDark: true }
         ],
         services: [
             "Brand Strategy",
@@ -770,3 +770,10 @@ export const BRAND_STUDIES: Record<string, BrandStudyData> = {
 };
 
 BRAND_STUDIES["Sélvaré"] = BRAND_STUDIES["Selvare"];
+BRAND_STUDIES["selvare"] = BRAND_STUDIES["Selvare"];
+BRAND_STUDIES["ixora"] = BRAND_STUDIES["Ixora"];
+BRAND_STUDIES["nexa"] = BRAND_STUDIES["Nexa"];
+BRAND_STUDIES["define"] = BRAND_STUDIES["Define"];
+BRAND_STUDIES["verdant-court"] = BRAND_STUDIES["The Verdant Court"];
+BRAND_STUDIES["the-verdant-court"] = BRAND_STUDIES["The Verdant Court"];
+BRAND_STUDIES["the verdant court"] = BRAND_STUDIES["The Verdant Court"];

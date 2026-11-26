@@ -151,7 +151,7 @@ export function GlassProfileFooter() {
                                 <Sparkles size={20} className="text-[var(--text-olive)] drop-shadow-[0_0_8px_rgba(232,227,162,0.5)]" />
                             </div>
                             <div className="space-y-0.5">
-                                <p className="text-[10px] font-mono text-[var(--text-muted)]/40 uppercase tracking-[0.4em] font-bold">Coldune_Global // Creative Nexus</p>
+                                <p className="text-[10px] font-mono text-[var(--text-muted)]/40 uppercase tracking-[0.4em] font-bold">Coldune Studio Global</p>
                                 <p className="text-sm text-[var(--text-soft)] font-medium tracking-tight">Crafting the digital future, one pixel at a time.</p>
                             </div>
                         </div>

@@ -2,7 +2,8 @@
 
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Car, User, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 
 export default function CaseStudiesSelection() {
@@ -16,29 +17,26 @@ export default function CaseStudiesSelection() {
     }, []);
 
     // 1. Navigation transforms (Hooks - MUST be at top level before any return)
-    const leftScale = useTransform(x, [0, -150], [1, 1.4]);
-    const rightScale = useTransform(x, [0, 150], [1, 1.4]);
-    const leftOpacity = useTransform(x, [0, -100], [0.4, 1]);
-    const rightOpacity = useTransform(x, [0, 100], [0.4, 1]);
+    const leftScale = useTransform(x, [0, -140], [1, 1.05]);
+    const rightScale = useTransform(x, [0, 140], [1, 1.05]);
+    const leftOpacity = useTransform(x, [0, -100], [0.7, 1]);
+    const rightOpacity = useTransform(x, [0, 100], [0.7, 1]);
 
     const handleBg = useTransform(x, [-100, 0, 100], [
-        "rgba(251,146,60,0.5)", 
-        "rgba(255,255,255,0.15)", 
-        "rgba(172,200,162,0.5)"
+        "rgba(60,255,143,0.35)", 
+        "rgba(255,255,255,0.12)", 
+        "rgba(60,255,143,0.35)"
     ]);
 
-    const arrowLeftX = useTransform(x, [-100, -50, 0], [-10, -5, 0]);
-    const arrowRightX = useTransform(x, [0, 50, 100], [0, 5, 10]);
-
-    // This was the cause of the Hook error - moved to top level
-    const statusLabelOpacity = useTransform(x, [-100, 0, 100], [1, 0, 1]);
+    const arrowLeftX = useTransform(x, [-100, -50, 0], [-6, -3, 0]);
+    const arrowRightX = useTransform(x, [0, 50, 100], [0, 3, 6]);
 
     const handleDragEnd = () => {
         const currentPos = x.get();
-        if (currentPos < -120) {
+        if (currentPos < -90) {
             setIsNavigating(true);
             router.push("/case-studies/bimbra-4x4");
-        } else if (currentPos > 120) {
+        } else if (currentPos > 90) {
             setIsNavigating(true);
             router.push("/case-studies/arjun-fauzdarr");
         } else {
@@ -46,113 +44,165 @@ export default function CaseStudiesSelection() {
         }
     };
 
-    // EARLY RETURN MUST BE AFTER ALL HOOKS
     if (!isMounted) {
-        return <div className="h-screen w-full bg-[#020202]" />;
+        return <div className="min-h-screen w-full bg-[#020202]" />;
     }
 
     return (
-        <main className="h-screen w-full flex flex-col items-center justify-center bg-[#020202] overflow-hidden relative touch-none select-none">
+        <main className="min-h-screen w-full flex flex-col justify-between items-center bg-[#020202] text-white relative selection:bg-[#3CFF8F] selection:text-black py-8 sm:py-12 px-6 sm:px-12">
             {/* Tactical Grid Background */}
             <div 
-                className="absolute inset-0 z-0 opacity-20 pointer-events-none"
+                className="absolute inset-0 z-0 opacity-15 pointer-events-none"
                 style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '60px 60px' }} 
             />
-            <div className="absolute inset-0 bg-[#020202]/80 z-[5] pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#020202] via-[#020202]/90 to-[#020202] z-[5] pointer-events-none" />
 
-            {/* Header HUD */}
-            <header className="relative z-10 mb-20 md:mb-32 text-center px-6 pointer-events-none">
-                <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                    className="inline-flex items-center gap-2 px-6 py-2 bg-white/5 border border-white/10 rounded-full mb-6 md:mb-10 backdrop-blur-3xl"
+            {/* Top Navigation Bar */}
+            <header className="relative z-20 w-full max-w-6xl mx-auto flex items-center justify-between">
+                <Link 
+                    href="/"
+                    className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#3CFF8F]/40 text-xs font-mono uppercase tracking-wider text-white/70 hover:text-[#3CFF8F] transition-all shadow-lg backdrop-blur-xl"
                 >
-                    <Sparkles size={10} className="text-accent" />
-                    <span className="text-accent font-mono text-[9px] tracking-[0.4em] uppercase font-black italic">
-                        Nexus Hub L1 // Selection
-                    </span>
-                </motion.div>
-                <motion.h1 
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8 }}
-                    className="text-5xl md:text-[8rem] font-serif font-black italic text-accent tracking-tighter leading-none"
-                >
-                    Slide to <span className="text-accent">Select</span>
-                </motion.h1>
+                    <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+                    <span>Back to Studio</span>
+                </Link>
+
+                <span className="text-[10px] font-mono tracking-widest text-white/40 uppercase hidden sm:inline">
+                    Flagship Transformations
+                </span>
             </header>
 
-            {/* Background Symbols (Desktop Only) */}
-            <div className="hidden md:flex absolute inset-0 z-0 opacity-10 pointer-events-none items-center justify-between px-[5vw]">
-                <Car size={500} strokeWidth={0.2} className="text-orange-500/30 -scale-x-100 rotate-[-10deg]" />
-                <User size={500} strokeWidth={0.2} className="text-accent/30 rotate-[10deg]" />
-            </div>
-
-            {/* The Selection Interface */}
-            <div className="relative z-20 w-full max-w-2xl px-6">
+            {/* Main Stage: Zero Overlapping, Crisp Editorial Hierarchy */}
+            <div className="relative z-20 w-full max-w-5xl mx-auto my-auto py-8 sm:py-12 flex flex-col items-center">
                 
-                {/* Brand Labels */}
-                <div className="absolute inset-x-0 -top-20 md:-top-28 flex justify-between items-end px-10 md:px-16 pointer-events-none">
-                    <motion.div style={{ scale: leftScale, opacity: leftOpacity }} className="text-left origin-bottom-left">
-                        <p className="text-orange-500 font-mono text-[10px] md:text-[11px] tracking-[0.3em] font-black uppercase mb-2">Automotive /_</p>
-                        <h4 className="text-2xl md:text-5xl text-accent font-serif italic font-black drop-shadow-2xl">Bimbra 4x4</h4>
-                    </motion.div>
-                    <motion.div style={{ scale: rightScale, opacity: rightOpacity }} className="text-right origin-bottom-right">
-                        <p className="text-accent font-mono text-[10px] md:text-[11px] tracking-[0.3em] font-black uppercase mb-2">_/ Creator Path</p>
-                        <h4 className="text-2xl md:text-5xl text-accent font-serif italic font-black drop-shadow-2xl">Arjun Fauzdarr</h4>
-                    </motion.div>
+                {/* Heading */}
+                <div className="text-center mb-10 sm:mb-16">
+                    <motion.h1 
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight leading-none"
+                    >
+                        <span className="font-universo font-black uppercase text-white">Slide to </span>
+                        <span 
+                            className="font-siestha normal-case text-[#3CFF8F] -rotate-[5deg] inline-block ml-2 sm:ml-4 drop-shadow-[0_4px_30px_rgba(60,255,143,0.45)]"
+                            style={{ textShadow: "0 4px 30px rgba(60,255,143,0.45)" }}
+                        >
+                            Select
+                        </span>
+                    </motion.h1>
+                    <p className="text-xs sm:text-sm text-white/50 font-sans mt-4 max-w-md mx-auto">
+                        Drag the selector or click directly to explore our flagship case studies.
+                    </p>
+                </div>
+
+                {/* Two Distinct Destinations (Left: Bimbra 4x4, Right: Arjun Fauzdarr) */}
+                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10 sm:mb-12">
+                    
+                    {/* Destination Left: Bimbra 4x4 */}
+                    <Link href="/case-studies/bimbra-4x4" className="block">
+                        <motion.div 
+                            style={{ scale: leftScale, opacity: leftOpacity }}
+                            className="group p-6 sm:p-8 rounded-3xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#3CFF8F]/40 transition-all text-left flex flex-col justify-between min-h-[170px] sm:min-h-[190px] shadow-xl relative overflow-hidden backdrop-blur-xl"
+                        >
+                            <div className="flex items-center justify-between mb-4">
+                                <span className="text-[10px] font-mono tracking-[0.25em] text-[#3CFF8F] uppercase font-bold">
+                                    AUTOMOTIVE ENGINEERING
+                                </span>
+                                <div className="w-8 h-8 rounded-full bg-white/5 group-hover:bg-[#3CFF8F] group-hover:text-black text-[#3CFF8F] flex items-center justify-center transition-all">
+                                    <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" />
+                                </div>
+                            </div>
+                            <div>
+                                <h3 
+                                    className="text-3xl sm:text-4xl md:text-5xl font-siestha normal-case text-[#3CFF8F] -rotate-[2deg] mb-2 leading-tight"
+                                    style={{ textShadow: "0 4px 20px rgba(60,255,143,0.3)" }}
+                                >
+                                    Bimbra 4x4
+                                </h3>
+                                <p className="text-xs text-white/60 font-sans leading-relaxed">
+                                    Engineering authority and custom off-road vehicle digital presence.
+                                </p>
+                            </div>
+                        </motion.div>
+                    </Link>
+
+                    {/* Destination Right: Arjun Fauzdarr */}
+                    <Link href="/case-studies/arjun-fauzdarr" className="block">
+                        <motion.div 
+                            style={{ scale: rightScale, opacity: rightOpacity }}
+                            className="group p-6 sm:p-8 rounded-3xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#3CFF8F]/40 transition-all text-left md:text-right flex flex-col justify-between min-h-[170px] sm:min-h-[190px] shadow-xl relative overflow-hidden backdrop-blur-xl"
+                        >
+                            <div className="flex items-center justify-between mb-4 md:flex-row-reverse">
+                                <span className="text-[10px] font-mono tracking-[0.25em] text-[#3CFF8F] uppercase font-bold">
+                                    CREATOR GROWTH CHANNEL
+                                </span>
+                                <div className="w-8 h-8 rounded-full bg-white/5 group-hover:bg-[#3CFF8F] group-hover:text-black text-[#3CFF8F] flex items-center justify-center transition-all">
+                                    <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                                </div>
+                            </div>
+                            <div>
+                                <h3 
+                                    className="text-3xl sm:text-4xl md:text-5xl font-siestha normal-case text-[#3CFF8F] -rotate-[2deg] mb-2 leading-tight"
+                                    style={{ textShadow: "0 4px 20px rgba(60,255,143,0.3)" }}
+                                >
+                                    Arjun Fauzdarr
+                                </h3>
+                                <p className="text-xs text-white/60 font-sans leading-relaxed">
+                                    Viral narrative architecture scaling high-retention creator presence.
+                                </p>
+                            </div>
+                        </motion.div>
+                    </Link>
                 </div>
 
                 {/* Glass Slider Track */}
-                <div className="relative w-full h-[110px] md:h-[140px] bg-white/[0.04] border border-white/20 rounded-[55px] md:rounded-[70px] p-[6px] md:p-[8px] shadow-[0_0_100px_rgba(0,0,0,0.5)] flex items-center">
-                    
-                    {/* Track Watermark */}
-                    <div className="absolute inset-x-0 flex justify-center pointer-events-none opacity-20">
-                        <span className="text-[9px] font-mono tracking-[0.4em] uppercase font-black">Archive Navigation Ways</span>
-                    </div>
+                <div className="w-full max-w-xl mx-auto">
+                    <div className="relative w-full h-[68px] sm:h-[78px] bg-white/[0.03] border border-white/15 rounded-full p-2 shadow-[0_0_60px_rgba(0,0,0,0.8)] flex items-center justify-between px-5 sm:px-6 backdrop-blur-xl">
+                        
+                        {/* Left Direction Cue */}
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-wider text-[#3CFF8F] uppercase pointer-events-none opacity-70">
+                            <ArrowLeft size={12} />
+                            <span className="hidden sm:inline">Slide Left</span>
+                        </div>
 
-                    {/* Draggable Handle */}
-                    <div className="relative flex-1 h-full flex items-center justify-center">
-                        <motion.div
-                            drag="x"
-                            dragConstraints={{ left: -140, right: 140 }}
-                            dragElastic={0.05}
-                            dragMomentum={false}
-                            onDragEnd={handleDragEnd}
-                            style={{ x, backgroundColor: handleBg }}
-                            className="relative w-[98px] md:w-[124px] h-[98px] md:h-[124px] rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing border border-white/40 shadow-[0_0_50px_rgba(255,255,255,0.1)] backdrop-blur-2xl z-50 transform-gpu will-change-transform transition-colors active:scale-95 duration-200"
-                        >
-                            {/* Visual Arrows */}
-                            <div className="flex items-center gap-[8px] md:gap-[12px] text-accent">
-                                <motion.div style={{ x: arrowLeftX }}>
-                                    <ArrowLeft size={24} strokeWidth={3} className="text-accent drop-shadow-[0_0_10px_rgba(251,146,60,0.4)]" />
-                                </motion.div>
-                                <div className="w-[2px] h-6 bg-white/10" />
-                                <motion.div style={{ x: arrowRightX }}>
-                                    <ArrowRight size={24} strokeWidth={3} className="text-accent drop-shadow-[0_0_10px_rgba(172,200,162,0.4)]" />
-                                </motion.div>
-                            </div>
-
-                            {/* State Badge */}
-                            <motion.div 
-                                style={{ 
-                                    opacity: statusLabelOpacity,
-                                    y: -20
-                                }}
-                                className="absolute -top-14 px-4 py-1.5 bg-white/10 backdrop-blur-3xl border border-white/20 rounded-full flex items-center gap-2 pointer-events-none"
+                        {/* Draggable Handle */}
+                        <div className="relative flex-1 h-full flex items-center justify-center">
+                            <motion.div
+                                drag="x"
+                                dragConstraints={{ left: -140, right: 140 }}
+                                dragElastic={0.05}
+                                dragMomentum={false}
+                                onDragEnd={handleDragEnd}
+                                style={{ x, backgroundColor: handleBg }}
+                                className="w-[52px] h-[52px] sm:w-[62px] sm:h-[62px] rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing border border-white/40 shadow-[0_0_30px_rgba(60,255,143,0.25)] backdrop-blur-2xl z-50 transition-colors active:scale-95 duration-150"
                             >
-                                <div className="w-1 h-1 bg-accent rounded-full animate-pulse" />
-                                <span className="text-[8px] font-mono tracking-widest uppercase font-black text-accent">Target Locked</span>
+                                <div className="flex items-center gap-2 text-[#3CFF8F]">
+                                    <motion.div style={{ x: arrowLeftX }}>
+                                        <ArrowLeft size={16} strokeWidth={2.5} />
+                                    </motion.div>
+                                    <div className="w-px h-3.5 bg-white/20" />
+                                    <motion.div style={{ x: arrowRightX }}>
+                                        <ArrowRight size={16} strokeWidth={2.5} />
+                                    </motion.div>
+                                </div>
                             </motion.div>
-                        </motion.div>
+                        </div>
+
+                        {/* Right Direction Cue */}
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-wider text-[#3CFF8F] uppercase pointer-events-none opacity-70">
+                            <span className="hidden sm:inline">Slide Right</span>
+                            <ArrowRight size={12} />
+                        </div>
                     </div>
                 </div>
+
             </div>
 
-            {/* Footer Markers */}
-            <footer className="absolute bottom-12 flex flex-col items-center gap-4 z-10 opacity-30 pointer-events-none">
-                <p className="text-[9px] font-mono text-accent uppercase tracking-[0.5em] font-black italic">Coldune Visual Hub // Nexus Prototype</p>
+            {/* Bottom Status Metadata */}
+            <footer className="relative z-20 w-full max-w-6xl mx-auto flex items-center justify-between text-[10px] font-mono text-white/30 tracking-widest uppercase">
+                <span>COLDUNE STUDIO ARCHIVE</span>
+                <span>DRAG OR TAP TO NAVIGATE</span>
             </footer>
 
             {/* Loading Cinematic Overlay */}
@@ -160,10 +210,12 @@ export default function CaseStudiesSelection() {
                 <motion.div 
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="absolute inset-0 bg-[#020202] z-[100] flex flex-col items-center justify-center p-24"
+                    className="fixed inset-0 bg-[#020202] z-[100] flex flex-col items-center justify-center p-24"
                 >
-                    <div className="w-16 h-16 rounded-full border-2 border-white/5 border-t-accent animate-spin mb-8" />
-                    <h4 className="text-accent font-mono text-[9px] tracking-[1.5em] font-black uppercase animate-pulse">Establishing Narrative Connection...</h4>
+                    <div className="w-12 h-12 rounded-full border-2 border-white/10 border-t-[#3CFF8F] animate-spin mb-6" />
+                    <h4 className="text-[#3CFF8F] font-mono text-[10px] tracking-[0.4em] font-bold uppercase animate-pulse">
+                        Opening Case Study...
+                    </h4>
                 </motion.div>
             )}
         </main>
