@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { TrendingUp, Play, ArrowRight, Zap, Target, Activity, Instagram } from "lucide-react";
 import Link from "next/link";
+import { SlotHoverText, MaskedLineReveal, RollingIndexCounter } from "@/components/ui/kinetic";
 
 const arjunReels = [
     { id: 1, views: "7M", title: "Viral Storytelling", file: "reel-4.webp" },
@@ -30,7 +31,9 @@ export default function ArjunCaseStudy() {
                 >
                     <div className="absolute inset-0 rounded-full bg-[#3CFF8F]/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity" />
                     <Instagram size={20} className="text-[#3CFF8F] group-hover:text-black transition-colors" />
-                    <span className="text-[#3CFF8F] font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">Arjun's Live Channel</span>
+                    <span className="text-[#3CFF8F] font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">
+                        <SlotHoverText>Arjun's Live Channel</SlotHoverText>
+                    </span>
                 </a>
             </motion.div>
 
@@ -57,19 +60,19 @@ export default function ArjunCaseStudy() {
                         <Zap size={14} className="text-[#3CFF8F] animate-pulse" />
                         <span className="text-[#3CFF8F] font-mono text-[10px] tracking-[0.4em] uppercase font-bold">Scaling Influencer Impact</span>
                     </motion.div>
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
+                    <h1 
                         className="text-5xl sm:text-7xl md:text-[7.5rem] lg:text-[9rem] tracking-tight leading-[0.85] mb-12"
                     >
-                        <span className="font-universo font-black uppercase text-white block">Building a brand</span>
+                        <MaskedLineReveal triggerOnScroll={false} autoSplit={false} delay={0.1}>
+                            <span className="font-universo font-black uppercase text-white block">Building a brand</span>
+                        </MaskedLineReveal>
                         <span 
                             className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block tracking-normal text-6xl sm:text-8xl md:text-[8rem] lg:text-[9.5rem] mt-2 drop-shadow-[0_4px_30px_rgba(60,255,143,0.4)]"
                             style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
                         >
                             people can't ignore
                         </span>
-                    </motion.h1>
+                    </h1>
 
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
@@ -83,7 +86,9 @@ export default function ArjunCaseStudy() {
                             className="group relative flex items-center justify-center gap-4 px-10 py-5 bg-[#3CFF8F] text-black font-universo font-black uppercase tracking-[0.2em] rounded-full hover:shadow-[0_0_40px_rgba(60,255,143,0.7)] hover:scale-105 transition-all duration-300 shadow-[0_0_25px_rgba(60,255,143,0.35)]"
                         >
                             <TrendingUp size={20} className="text-black" />
-                            <span className="text-xs uppercase tracking-[0.25em]">Live Growth Channel <span className="font-sans">→</span></span>
+                            <span className="text-xs uppercase tracking-[0.25em]">
+                                <SlotHoverText>Live Growth Channel</SlotHoverText> <span className="font-sans">→</span>
+                            </span>
                         </Link>
                     </motion.div>
                 </div>
@@ -110,7 +115,9 @@ export default function ArjunCaseStudy() {
                         <div className="grid grid-cols-2 gap-8 p-12 bg-white/[0.02] border border-white/5 backdrop-blur-3xl rounded-[3.5rem] shadow-2xl overflow-hidden relative group">
                             <div className="absolute inset-0 bg-[#3CFF8F]/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                             <div className="space-y-2 relative z-10">
-                                <h4 className="text-5xl font-universo font-black text-[#3CFF8F] tracking-tighter">20K</h4>
+                                <h4 className="text-5xl font-universo font-black text-[#3CFF8F] tracking-tighter">
+                                    <RollingIndexCounter value="20" />K
+                                </h4>
                                 <p className="text-[9px] text-white/60 font-mono uppercase tracking-widest font-bold">Initial Peak Views</p>
                             </div>
                             <div className="space-y-2 relative z-10">

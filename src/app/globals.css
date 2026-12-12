@@ -450,4 +450,94 @@ nextjs-portal,
   display: none !important;
 }
 
+/* ─── KINETIC TYPOGRAPHY SYSTEM (ashleybrookecs.com motion language) ─── */
+.slot-wrap {
+  display: inline-flex;
+  overflow: hidden;
+  position: relative;
+  line-height: 1.15;
+  height: 1.15em;
+  vertical-align: bottom;
+}
+
+.slot-line {
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.slot-line-primary {
+  transform: translateY(0%);
+}
+
+.slot-line-clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(105%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slot-wrap:hover .slot-line-primary,
+  .slot-wrap:focus-visible .slot-line-primary,
+  a:hover .slot-line-primary,
+  a:focus-visible .slot-line-primary,
+  button:hover .slot-line-primary,
+  button:focus-visible .slot-line-primary,
+  .group:hover .slot-line-primary {
+    transform: translateY(-105%);
+  }
+
+  .slot-wrap:hover .slot-line-clone,
+  .slot-wrap:focus-visible .slot-line-clone,
+  a:hover .slot-line-clone,
+  a:focus-visible .slot-line-clone,
+  button:hover .slot-line-clone,
+  button:focus-visible .slot-line-clone,
+  .group:hover .slot-line-clone {
+    transform: translateY(0%);
+  }
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform;
+}
+
+.hover-roster-row {
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-roster-title {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.hover-roster-detail-mask {
+  overflow: hidden;
+}
+
+.hover-roster-detail-inner {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-line,
+  .hover-roster-row,
+  .hover-roster-title,
+  .hover-roster-detail-inner,
+  .kinetic-word-wrap {
+    transition: none !important;
+  }
+}
+
+
 

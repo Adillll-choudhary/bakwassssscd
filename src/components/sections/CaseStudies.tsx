@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { SlotHoverText, MaskedLineReveal, EditorialFadeRise } from "../ui/kinetic";
 
 const caseStudies = [
     {
@@ -66,35 +67,35 @@ export default function CaseStudies() {
                     >
                         <div className="flex flex-col mb-32 md:mb-48 w-full">
                             <div className="flex flex-col lg:flex-row gap-12 items-end justify-between w-full">
-                                <motion.div
-                                    initial={{ opacity: 0, y: 50 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ duration: 0.8, ease: "easeOut" }}
-                                    viewport={{ once: true, margin: "-100px" }}
+                                <div
                                     className="relative z-20 flex flex-col items-start mb-8 gap-0 whitespace-nowrap -ml-10 md:-ml-24 lg:-ml-48"
                                 >
-                                    <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                        The Stories Of
-                                    </span>
-                                    <div className="flex items-end justify-start gap-4 md:gap-8 mt-2">
+                                    <MaskedLineReveal autoSplit={false}>
                                         <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                            Brands We
+                                            The Stories Of
                                         </span>
-                                    </div>
+                                        <div className="flex items-end justify-start gap-4 md:gap-8 mt-2">
+                                            <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                                Brands We
+                                            </span>
+                                        </div>
+                                        <div className="flex items-end justify-start gap-4 md:gap-8 mt-2">
+                                            <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                                Helped Turn
+                                            </span>
+                                        </div>
+                                    </MaskedLineReveal>
                                     <div className="flex items-end justify-start gap-4 md:gap-8 mt-2">
-                                        <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                            Helped Turn
-                                        </span>
-                                    </div>
-                                    <div className="flex items-end justify-start gap-4 md:gap-8 mt-2">
-                                        <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                            Into
-                                        </span>
+                                        <MaskedLineReveal autoSplit={false} delay={0.24} className="inline-block">
+                                            <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                                Into
+                                            </span>
+                                        </MaskedLineReveal>
                                         <span className="text-[12vw] md:text-[6rem] lg:text-[7rem] font-siestha normal-case text-[#3CFF8F] -rotate-[8deg] inline-block px-4 py-4 -mx-4 -my-4 leading-none md:-translate-y-4 tracking-tighter" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
                                             Something Bigger
                                         </span>
                                     </div>
-                                </motion.div>
+                                </div>
                                 
                             </div>
                         </div>
@@ -162,9 +163,9 @@ function ProjectCard({ study, index }: { study: any, index: number }) {
                     </h3>
                     
                     {/* Description - always visible, beautifully styled */}
-                    <p className="text-white/80 text-xs sm:text-sm md:text-base font-sans font-normal leading-relaxed mb-8 max-w-md group-hover:text-white transition-colors duration-500">
+                    <EditorialFadeRise as="p" className="text-white/80 text-xs sm:text-sm md:text-base font-sans font-normal leading-relaxed mb-8 max-w-md group-hover:text-white transition-colors duration-500">
                         {study.description}
-                    </p>
+                    </EditorialFadeRise>
                     
                     {/* High-Impact CTA Button */}
                     <div className="flex items-center gap-4 group/btn">
@@ -172,7 +173,7 @@ function ProjectCard({ study, index }: { study: any, index: number }) {
                             <ArrowUpRight size={22} strokeWidth={2.5} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
                         <span className="font-universo font-black text-xs md:text-sm uppercase tracking-[0.25em] text-white group-hover:text-[#3CFF8F] transition-colors duration-300">
-                            Launch Project
+                            <SlotHoverText>Launch Project</SlotHoverText>
                         </span>
                     </div>
                 </div>

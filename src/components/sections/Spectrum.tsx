@@ -10,6 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import RevealHeading from "../ui/RevealHeading";
 import RevealText from "../ui/RevealText";
+import { SlotHoverText, MaskedLineReveal, EditorialFadeRise } from "../ui/kinetic";
 
 const workCategories = [
     { 
@@ -172,36 +173,37 @@ export default function Spectrum() {
         <section id="spectrum" className="bg-transparent w-full">
             <div className="w-full pt-32 px-4 md:px-10">
                 <header className="mb-12 text-center md:text-left max-w-[1400px] mx-auto">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        viewport={{ once: true, margin: "-100px" }}
+                    <div 
                         className="flex flex-col items-start mb-8 gap-2 md:gap-6 whitespace-nowrap md:-ml-[15%]"
                     >
-                        <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                            The Art Of
-                        </span>
-                        <div className="flex items-end justify-start gap-4 md:gap-8 -mt-2 md:-mt-6 lg:-mt-8">
+                        <MaskedLineReveal autoSplit={false}>
                             <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                Turning Ideas
+                                The Art Of
                             </span>
-                        </div>
+                            <div className="flex items-end justify-start gap-4 md:gap-8 -mt-2 md:-mt-6 lg:-mt-8">
+                                <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                    Turning Ideas
+                                </span>
+                            </div>
+                        </MaskedLineReveal>
                         <div className="flex items-end justify-start gap-4 md:gap-8 -mt-4 md:-mt-10 lg:-mt-14">
-                            <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                Into
-                            </span>
+                            <MaskedLineReveal autoSplit={false} delay={0.16} className="inline-block">
+                                <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                    Into
+                                </span>
+                            </MaskedLineReveal>
                             <span className="text-[16vw] md:text-[8rem] lg:text-[11rem] font-siestha normal-case text-[#3CFF8F] -rotate-[8deg] inline-block px-4 py-4 -mx-4 -my-4 leading-none md:-translate-y-4" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
                                 Impact
                             </span>
                         </div>
-                    </motion.div>
-                    <RevealText
-                        delay={0.3}
+                    </div>
+                    <EditorialFadeRise
+                        as="p"
+                        delay={0.25}
                         className="max-w-xl text-[#A8BEA4]/50 text-xl md:text-2xl font-medium tracking-tight mx-auto md:mx-0"
                     >
                         We don't just provide services. We engineer digital dominance through a relentless blend of technology and aesthetic precision.
-                    </RevealText>
+                    </EditorialFadeRise>
                 </header>
             </div>
 
@@ -215,7 +217,9 @@ export default function Spectrum() {
                     {/* Ambient subtle glow pulse */}
                     <span className="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                     
-                    <span className="relative z-10">View Success Stories</span>
+                    <span className="relative z-10">
+                        <SlotHoverText>View Success Stories</SlotHoverText>
+                    </span>
                     
                     <div className="relative z-10 w-8 h-8 rounded-full bg-black text-[#3CFF8F] flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-black group-hover:text-white">
                         <ArrowUpRight size={16} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />

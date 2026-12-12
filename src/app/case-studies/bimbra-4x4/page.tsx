@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { TrendingUp, Car, ArrowRight, Zap, Target, CheckCircle2, Layout, Award, Settings, Instagram, Play } from "lucide-react";
 import Link from "next/link";
+import { SlotHoverText, MaskedLineReveal, EditorialFadeRise } from "@/components/ui/kinetic";
 
 const bimbraVisuals = [
     { id: 1, title: "Modified Thar Heritage", views: "513K", file: "b-1.webp" },
@@ -29,7 +30,9 @@ export default function BimbraCaseStudy() {
                 >
                     <div className="absolute inset-0 rounded-full bg-[#3CFF8F]/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity" />
                     <Instagram size={20} className="text-[#3CFF8F] group-hover:text-black transition-colors" />
-                    <span className="text-[#3CFF8F] font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">Bimbra's Live Channel</span>
+                    <span className="text-[#3CFF8F] font-mono text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black group-hover:text-black transition-colors">
+                        <SlotHoverText>Bimbra's Live Channel</SlotHoverText>
+                    </span>
                 </a>
             </motion.div>
 
@@ -58,20 +61,22 @@ export default function BimbraCaseStudy() {
                         <Car size={14} className="text-[#3CFF8F] animate-pulse" />
                         <span className="text-[#3CFF8F] font-mono text-[10px] tracking-[0.4em] uppercase font-bold">Automotive Excellence</span>
                     </motion.div>
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
+                    <h1 
                         className="text-5xl sm:text-7xl md:text-[7.5rem] lg:text-[9.5rem] tracking-tight leading-[0.82] mb-12 drop-shadow-2xl"
                     >
-                        <span className="font-universo font-black uppercase text-white block">Engineering a</span>
+                        <MaskedLineReveal triggerOnScroll={false} autoSplit={false} delay={0.1}>
+                            <span className="font-universo font-black uppercase text-white block">Engineering a</span>
+                        </MaskedLineReveal>
                         <span 
                             className="font-siestha normal-case text-[#3CFF8F] -rotate-[4deg] inline-block tracking-normal text-6xl sm:text-8xl md:text-[8rem] lg:text-[10rem] mt-2 drop-shadow-[0_4px_30px_rgba(60,255,143,0.4)]"
                             style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}
                         >
                             Premium Presence
                         </span>
-                    </motion.h1>
-                    <p className="text-[#3CFF8F] font-mono text-xs uppercase tracking-[0.4em] font-bold">Performance built. Digitalized.</p>
+                    </h1>
+                    <EditorialFadeRise triggerOnScroll={false} delay={0.25} as="p" className="text-[#3CFF8F] font-mono text-xs uppercase tracking-[0.4em] font-bold">
+                        Performance built. Digitalized.
+                    </EditorialFadeRise>
                 </div>
             </header>
 

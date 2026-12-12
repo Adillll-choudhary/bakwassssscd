@@ -3,6 +3,14 @@
 import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { Star, ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import {
+    MaskedLineReveal,
+    EditorialFadeRise,
+    RollingIndexCounter,
+    HoverRosterGroup,
+    HoverRosterItem,
+    HoverRosterTitle,
+} from "../ui/kinetic";
 
 // Curated Client Testimonials
 const testimonials = [
@@ -131,13 +139,17 @@ export default function Testimonials() {
 
                             {/* Main Heading with Elegant Inline Serif */}
                             <h2 className="text-4xl sm:text-5xl lg:text-[4.25rem] font-universo font-black uppercase leading-[0.92] tracking-tighter text-white mb-6">
-                                TURNING BRANDS<br />
-                                INTO <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#3CFF8F] via-[#A8BEA4] to-[#3CFF8F] drop-shadow-[0_0_20px_rgba(60,255,143,0.35)]">Classics.</span>
+                                <MaskedLineReveal autoSplit={false}>
+                                    <span>TURNING BRANDS</span>
+                                    <span>
+                                        INTO <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#3CFF8F] via-[#A8BEA4] to-[#3CFF8F] drop-shadow-[0_0_20px_rgba(60,255,143,0.35)]">Classics.</span>
+                                    </span>
+                                </MaskedLineReveal>
                             </h2>
 
-                            <p className="text-base sm:text-lg text-white/60 leading-relaxed font-sans font-light max-w-md">
+                            <EditorialFadeRise as="p" delay={0.12} className="text-base sm:text-lg text-white/60 leading-relaxed font-sans font-light max-w-md">
                                 We partner with visionary founders and global institutions to build enduring visual identities, cinematic stories, and high-growth digital platforms.
-                            </p>
+                            </EditorialFadeRise>
                         </motion.div>
 
                         {/* High-Impact Performance Bento Card */}
@@ -162,38 +174,40 @@ export default function Testimonials() {
                                         <p className="text-[11px] font-mono uppercase tracking-wider text-white/50">Overall Studio Rating</p>
                                     </div>
                                     <div className="text-right">
-                                        <span className="text-3xl font-universo font-black text-white tracking-tight">5.0</span>
+                                        <span className="text-3xl font-universo font-black text-white tracking-tight">
+                                            <RollingIndexCounter value="5.0" />
+                                        </span>
                                         <span className="text-xs text-white/40 font-mono"> / 5.0</span>
                                     </div>
                                 </div>
 
                                 {/* Integrated 3-Stat Grid */}
-                                <div className="grid grid-cols-3 gap-3 pt-1">
-                                    <div className="space-y-1">
-                                        <div className="text-2xl lg:text-3xl font-universo font-black text-[#3CFF8F] tracking-tight">
-                                            250%+
-                                        </div>
+                                <HoverRosterGroup className="grid grid-cols-3 gap-3 pt-1">
+                                    <HoverRosterItem id="lead" className="space-y-1 cursor-default">
+                                        <HoverRosterTitle shiftPx={6} className="text-2xl lg:text-3xl font-universo font-black text-[#3CFF8F] tracking-tight">
+                                            <RollingIndexCounter value="250" />%+
+                                        </HoverRosterTitle>
                                         <div className="text-[10px] uppercase tracking-wider text-white/50 font-medium">
                                             Lead Growth
                                         </div>
-                                    </div>
-                                    <div className="space-y-1 border-x border-white/10 px-3">
-                                        <div className="text-2xl lg:text-3xl font-universo font-black text-[#3CFF8F] tracking-tight">
-                                            98%
-                                        </div>
+                                    </HoverRosterItem>
+                                    <HoverRosterItem id="retention" className="space-y-1 border-x border-white/10 px-3 cursor-default">
+                                        <HoverRosterTitle shiftPx={6} className="text-2xl lg:text-3xl font-universo font-black text-[#3CFF8F] tracking-tight">
+                                            <RollingIndexCounter value="98" delay={0.08} />%
+                                        </HoverRosterTitle>
                                         <div className="text-[10px] uppercase tracking-wider text-white/50 font-medium">
                                             Retention
                                         </div>
-                                    </div>
-                                    <div className="space-y-1 pl-1">
-                                        <div className="text-2xl lg:text-3xl font-universo font-black text-[#3CFF8F] tracking-tight">
-                                            340%+
-                                        </div>
+                                    </HoverRosterItem>
+                                    <HoverRosterItem id="engagement" className="space-y-1 pl-1 cursor-default">
+                                        <HoverRosterTitle shiftPx={6} className="text-2xl lg:text-3xl font-universo font-black text-[#3CFF8F] tracking-tight">
+                                            <RollingIndexCounter value="340" delay={0.16} />%+
+                                        </HoverRosterTitle>
                                         <div className="text-[10px] uppercase tracking-wider text-white/50 font-medium">
                                             Engagement
                                         </div>
-                                    </div>
-                                </div>
+                                    </HoverRosterItem>
+                                </HoverRosterGroup>
                             </div>
                         </motion.div>
                     </div>

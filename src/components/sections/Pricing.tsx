@@ -5,6 +5,15 @@ import { ArrowRight, Check, Diamond, Zap, Focus, Sparkles, Hexagon } from "lucid
 import { MouseEvent, useState } from "react";
 import RevealHeading from "../ui/RevealHeading";
 import RevealText from "../ui/RevealText";
+import {
+    SlotHoverText,
+    MaskedLineReveal,
+    EditorialFadeRise,
+    HoverRosterGroup,
+    HoverRosterItem,
+    HoverRosterTitle,
+    RollingIndexCounter,
+} from "../ui/kinetic";
 
 const plans = [
     {
@@ -147,7 +156,7 @@ function SpotlightCard({ plan, index }: { plan: typeof plans[0]; index: number }
                 {/* Pricing Display */}
                 <div className="mb-12 flex items-baseline gap-2">
                     <span className={`text-7xl font-siestha tracking-normal ${plan.featured ? 'text-accent drop-shadow-[0_0_15px_rgba(172,200,162,0.3)]' : 'text-white/90'}`}>
-                        {plan.price}
+                        <RollingIndexCounter value={plan.price} />
                     </span>
                     <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">
                         / {plan.period}
@@ -156,18 +165,18 @@ function SpotlightCard({ plan, index }: { plan: typeof plans[0]; index: number }
 
                 <div className="flex-grow">
                     {/* Features List */}
-                    <ul className="space-y-5 mb-14">
+                    <HoverRosterGroup className="space-y-5 mb-14">
                         {plan.features.map((feature, i) => (
-                            <li key={i} className="flex items-center gap-4 group/li">
+                            <HoverRosterItem key={i} id={feature} className="flex items-center gap-4 group/li">
                                 <div className={`flex items-center justify-center w-5 h-5 rounded border ${plan.featured ? 'border-accent/30 text-accent bg-accent/5' : 'border-white/10 text-white/20 bg-white/5'} md:group-hover/li:scale-110 md:group-hover/li:border-accent md:group-hover/li:text-accent transition-all duration-300`}>
                                     <Check size={12} strokeWidth={3} />
                                 </div>
-                                <span className={`text-xs font-mono uppercase tracking-wider transition-colors ${plan.featured ? 'text-white/70' : 'text-white/50'} md:group-hover/li:text-white`}>
+                                <HoverRosterTitle shiftPx={8} className={`text-xs font-mono uppercase tracking-wider transition-colors ${plan.featured ? 'text-white/70' : 'text-white/50'} md:group-hover/li:text-white`}>
                                     {feature}
-                                </span>
-                            </li>
+                                </HoverRosterTitle>
+                            </HoverRosterItem>
                         ))}
-                    </ul>
+                    </HoverRosterGroup>
                 </div>
 
                 {/* CTA Button */}
@@ -182,7 +191,7 @@ function SpotlightCard({ plan, index }: { plan: typeof plans[0]; index: number }
                     `}
                 >
                     <span className="text-xs font-black uppercase tracking-widest z-10">
-                        Acquire Plan
+                        <SlotHoverText>Acquire Plan</SlotHoverText>
                     </span>
                     <ArrowRight size={14} className="z-10 md:group-hover/btn:translate-x-2 transition-transform duration-300" />
                 </motion.a>
@@ -213,37 +222,38 @@ export default function Pricing() {
                         Strategic Capital Deployment
                     </RevealText>
                     
-                    <motion.div 
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        viewport={{ once: true, margin: "-100px" }}
+                    <div 
                         className="relative z-20 flex flex-col items-start mb-8 gap-0 whitespace-nowrap"
                     >
-                        <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                            The Investment
-                        </span>
-                        <div className="flex items-end justify-start gap-4 md:gap-8 mt-0 md:mt-0 lg:mt-1">
+                        <MaskedLineReveal autoSplit={false}>
                             <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                That Turns
+                                The Investment
                             </span>
-                        </div>
+                            <div className="flex items-end justify-start gap-4 md:gap-8 mt-0 md:mt-0 lg:mt-1">
+                                <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                    That Turns
+                                </span>
+                            </div>
+                        </MaskedLineReveal>
                         <div className="flex items-end justify-start gap-4 md:gap-8 mt-0 md:mt-0 lg:mt-1">
-                            <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                                Vision Into
-                            </span>
+                            <MaskedLineReveal autoSplit={false} delay={0.16} className="inline-block">
+                                <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                                    Vision Into
+                                </span>
+                            </MaskedLineReveal>
                             <span className="text-[14vw] md:text-[7rem] lg:text-[9rem] font-siestha normal-case text-[#3CFF8F] -rotate-[8deg] inline-block px-4 py-4 -mr-4 -ml-12 md:-ml-20 lg:-ml-24 -my-4 leading-none md:-translate-y-4 tracking-tighter" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
                                 Momentum
                             </span>
                         </div>
-                    </motion.div>
+                    </div>
                     
-                    <RevealText
+                    <EditorialFadeRise
+                        as="p"
                         delay={0.2}
                         className="text-lg md:text-xl text-white/50 max-w-2xl font-medium md:ml-[15%] lg:ml-[25%]"
                     >
                         The era of generic agency retainers is dead. We offer precision-engineered deployments designed for total market capture.
-                    </RevealText>
+                    </EditorialFadeRise>
                 </div>
 
                 {/* 3-Column Glassmorphic Pricing Grid */}

@@ -6,6 +6,7 @@ import { Caveat } from "next/font/google";
 import ServicesScene from "@/components/canvas/ServicesScene";
 import ParticleConnectors from "@/components/canvas/ParticleConnectors";
 import { useScramble } from "@/hooks/useScramble";
+import { MaskedLineReveal, HoverRosterGroup, HoverRosterItem, HoverRosterTitle } from "../ui/kinetic";
 
 const caveat = Caveat({ subsets: ["latin"], weight: "400" });
 
@@ -38,34 +39,37 @@ function HudServiceItem({
     const isCenter = align === 'center';
 
     return (
-        <motion.div 
-            ref={setRef as any}
-            initial={{ opacity: 0, x: isCenter ? 0 : (align === 'left' ? -20 : 20), y: isCenter ? 20 : 0 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            style={isCenter ? {} : { 
-                transform: `translateX(${align === 'left' ? Math.sin(index * 2.5) * 40 + (index === 1 ? 120 : 0) : Math.sin(index * 2.5) * -40 - (index === 3 ? 120 : 0)}px)`,
-                marginTop: index === 0 ? '-120px' : (index === 5 || index === 2 ? '120px' : '0px'),
-                marginBottom: index === 0 ? '60px' : (index === 5 || index === 2 ? '-60px' : '0px')
-            }}
-            className={`flex items-center gap-4 md:gap-8 group cursor-crosshair ${align === 'right' ? 'flex-row-reverse' : ''} ${isCenter ? 'justify-center w-full py-4' : ''}`}
-            onMouseEnter={() => { scramble(); onHover(); }}
-            onMouseLeave={() => { reset(); onLeave(); }}
-        >
-            <span 
-                className={`font-universo uppercase text-xl md:text-lg lg:text-xl tracking-wider text-[#A8BEA4]/70 group-hover:text-[#A8BEA4] group-hover:drop-shadow-[0_0_10px_rgba(168,190,164,0.6)] transition-all duration-300 flex flex-col ${isCenter ? 'text-center' : ''}`}
+        <HoverRosterItem id={index} className="inline-block">
+            <motion.div 
+                ref={setRef as any}
+                initial={{ opacity: 0, x: isCenter ? 0 : (align === 'left' ? -20 : 20), y: isCenter ? 20 : 0 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                style={isCenter ? {} : { 
+                    transform: `translateX(${align === 'left' ? Math.sin(index * 2.5) * 40 + (index === 1 ? 120 : 0) : Math.sin(index * 2.5) * -40 - (index === 3 ? 120 : 0)}px)`,
+                    marginTop: index === 0 ? '-120px' : (index === 5 || index === 2 ? '120px' : '0px'),
+                    marginBottom: index === 0 ? '60px' : (index === 5 || index === 2 ? '-60px' : '0px')
+                }}
+                className={`flex items-center gap-4 md:gap-8 group cursor-crosshair ${align === 'right' ? 'flex-row-reverse' : ''} ${isCenter ? 'justify-center w-full py-4' : ''}`}
+                onMouseEnter={() => { scramble(); onHover(); }}
+                onMouseLeave={() => { reset(); onLeave(); }}
             >
-                {scrambledText.split('\n').map((line, i) => (
-                    <span key={i} className={`whitespace-nowrap ${i > 0 && !isCenter ? (align === 'left' ? 'text-right' : 'text-left') : ''}`}>
-                        {line}
-                    </span>
-                ))}
-            </span>
-            {!isCenter && (
-                <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border border-white/10 shadow-[0_0_10px_rgba(255,255,255,0.05)] group-hover:border-[#00ff88]/60 group-hover:shadow-[0_0_15px_rgba(0,255,136,0.6)] transition-all duration-300 flex items-center justify-center shrink-0">
-                    <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-white/20 group-hover:bg-[#00ff88] transition-colors duration-300 group-hover:shadow-[0_0_10px_#00ff88]" />
-                </div>
-            )}
-        </motion.div>
+                <HoverRosterTitle
+                    shiftPx={align === 'right' ? -12 : 12}
+                    className={`font-universo uppercase text-xl md:text-lg lg:text-xl tracking-wider text-[#A8BEA4]/70 group-hover:text-[#A8BEA4] group-hover:drop-shadow-[0_0_10px_rgba(168,190,164,0.6)] transition-all duration-300 flex flex-col ${isCenter ? 'text-center' : ''}`}
+                >
+                    {scrambledText.split('\n').map((line, i) => (
+                        <span key={i} className={`whitespace-nowrap ${i > 0 && !isCenter ? (align === 'left' ? 'text-right' : 'text-left') : ''}`}>
+                            {line}
+                        </span>
+                    ))}
+                </HoverRosterTitle>
+                {!isCenter && (
+                    <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border border-white/10 shadow-[0_0_10px_rgba(255,255,255,0.05)] group-hover:border-[#00ff88]/60 group-hover:shadow-[0_0_15px_rgba(0,255,136,0.6)] transition-all duration-300 flex items-center justify-center shrink-0">
+                        <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-white/20 group-hover:bg-[#00ff88] transition-colors duration-300 group-hover:shadow-[0_0_10px_#00ff88]" />
+                    </div>
+                )}
+            </motion.div>
+        </HoverRosterItem>
     );
 }
 
@@ -147,32 +151,32 @@ export default function Services() {
 
             {/* Top Left Title */}
             {/* --- GIANT ABSOLUTE TITLE --- */}
-            <motion.div 
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                viewport={{ once: true, margin: "-100px" }}
+            <div 
                 className="absolute -top-24 md:-top-32 lg:-top-64 left-0 w-full z-30 pointer-events-none flex flex-col items-start gap-0 whitespace-nowrap ml-[2%] -mt-[10%]"
             >
-                <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8] -translate-y-2 md:-translate-y-4 lg:-translate-y-6">
-                    The
-                </span>
-                <div className="flex items-end justify-start gap-4 md:gap-8 -mt-2 md:-mt-6 lg:-mt-8">
-                    <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                        Intersection
+                <MaskedLineReveal autoSplit={false}>
+                    <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8] -translate-y-2 md:-translate-y-4 lg:-translate-y-6">
+                        The
                     </span>
-                </div>
+                    <div className="flex items-end justify-start gap-4 md:gap-8 -mt-2 md:-mt-6 lg:-mt-8">
+                        <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                            Intersection
+                        </span>
+                    </div>
+                </MaskedLineReveal>
                 <div className="flex items-end justify-start gap-4 md:gap-8 -mt-2 md:-mt-6 lg:-mt-8">
-                    <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
-                        Of Art
-                    </span>
+                    <MaskedLineReveal autoSplit={false} delay={0.16} className="inline-block">
+                        <span className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] inline-block leading-[0.8]">
+                            Of Art
+                        </span>
+                    </MaskedLineReveal>
                     <span className="text-[16vw] md:text-[8rem] lg:text-[11rem] font-siestha normal-case text-[#3CFF8F] -rotate-[8deg] inline-block px-4 py-4 -mx-4 -my-4 leading-none md:-translate-y-4 tracking-tighter" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
                         Strategy
                     </span>
                 </div>
-            </motion.div>
+            </div>
             {/* HUD Typography Container (Frames the logo) */}
-            <div className="absolute inset-0 z-20 pointer-events-none p-6 md:px-8 lg:px-12 xl:px-20 flex flex-col md:flex-row justify-center md:justify-between items-center h-full pt-32 md:pt-0">
+            <HoverRosterGroup className="absolute inset-0 z-20 pointer-events-none p-6 md:px-8 lg:px-12 xl:px-20 flex flex-col md:flex-row justify-center md:justify-between items-center h-full pt-32 md:pt-0">
                 
                 {/* Mobile Single Column View */}
                 <div className="flex md:hidden flex-col items-center gap-8 pointer-events-auto w-full">
@@ -219,7 +223,7 @@ export default function Services() {
                     ))}
                 </div>
 
-            </div>
+            </HoverRosterGroup>
 
         </section>
     );

@@ -1,12 +1,22 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles, Mail, Phone, Globe, Shield, Scale } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import LegalModal from "../ui/LegalModal";
 import { useContactModal } from "@/context/ContactModalContext";
+import {
+    SlotHoverText,
+    MaskedLineReveal,
+    EditorialFadeRise,
+    HoverRosterGroup,
+    HoverRosterItem,
+    HoverRosterTitle,
+    RollingIndexCounter,
+    KineticWordCycle,
+} from "../ui/kinetic";
 
 const dynamicWords = [
     "Iconic",
@@ -18,20 +28,12 @@ const dynamicWords = [
 export default function Footer() {
     const pathname = usePathname();
     const { openModal } = useContactModal();
-    const [wordIndex, setWordIndex] = useState(0);
     const [subscribed, setSubscribed] = useState(false);
     const [email, setEmail] = useState("");
     const [legalState, setLegalState] = useState<{ isOpen: boolean; type: "privacy" | "terms" }>({
         isOpen: false,
         type: "privacy"
     });
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setWordIndex((prev) => (prev + 1) % dynamicWords.length);
-        }, 3500);
-        return () => clearInterval(interval);
-    }, []);
 
     // Skip footer on the interactive fullscreen drag selector
     if (pathname === "/case-studies") {
@@ -78,21 +80,16 @@ export default function Footer() {
                     <div className="max-w-4xl">
                         {/* Monumental Dual Typography Heading */}
                         <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] font-universo font-black uppercase text-white tracking-tight leading-[0.88]">
-                            LETS BUILD SOMETHING <br />
-                            <span className="inline-block relative">
-                                <AnimatePresence mode="wait">
-                                    <motion.span
-                                        key={dynamicWords[wordIndex]}
-                                        initial={{ opacity: 0, y: 25, rotate: -2 }}
-                                        animate={{ opacity: 1, y: 0, rotate: -4 }}
-                                        exit={{ opacity: 0, y: -25, rotate: -6 }}
-                                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                                        className="font-siestha normal-case text-[#3CFF8F] inline-block tracking-normal text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[8rem] mt-2 drop-shadow-[0_4px_35px_rgba(60,255,143,0.45)]"
-                                        style={{ textShadow: "0 4px 35px rgba(60,255,143,0.45)" }}
-                                    >
-                                        {dynamicWords[wordIndex]}
-                                    </motion.span>
-                                </AnimatePresence>
+                            <MaskedLineReveal autoSplit={false} className="inline-block">
+                                LETS BUILD SOMETHING
+                            </MaskedLineReveal>
+                            <br />
+                            <span className="inline-block relative mt-2 -rotate-[4deg]">
+                                <KineticWordCycle
+                                    words={dynamicWords}
+                                    intervalMs={2400}
+                                    wordClassName="font-siestha normal-case text-[#3CFF8F] tracking-normal text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[8rem] drop-shadow-[0_4px_35px_rgba(60,255,143,0.45)]"
+                                />
                             </span>
                         </h2>
                     </div>
@@ -103,7 +100,7 @@ export default function Footer() {
                             onClick={openModal}
                             className="group inline-flex items-center justify-center gap-4 px-8 sm:px-10 py-5 rounded-full bg-[#3CFF8F] text-black font-universo font-black text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_0_40px_rgba(60,255,143,0.45)] hover:shadow-[0_0_65px_rgba(60,255,143,0.85)] hover:scale-105 active:scale-95 transition-all duration-300 w-full sm:w-auto cursor-pointer"
                         >
-                            <span>START A PROJECT</span>
+                            <SlotHoverText>START A PROJECT</SlotHoverText>
                             <div className="w-7 h-7 rounded-full bg-black text-[#3CFF8F] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
                                 <ArrowUpRight size={16} strokeWidth={3} />
                             </div>
@@ -114,7 +111,7 @@ export default function Footer() {
                             className="inline-flex items-center gap-2.5 text-white/70 hover:text-[#3CFF8F] font-mono text-xs sm:text-sm tracking-[0.2em] uppercase transition-colors group"
                         >
                             <Mail size={14} className="text-[#3CFF8F] group-hover:scale-110 transition-transform" />
-                            <span>hello@coldunestudio.com</span>
+                            <SlotHoverText>hello@coldunestudio.com</SlotHoverText>
                         </a>
                     </div>
                 </div>
@@ -125,7 +122,7 @@ export default function Footer() {
                     {/* Column 1: Global Presence & Direct Contacts */}
                     <div className="space-y-6">
                         <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#3CFF8F] font-bold block">
-                            01 DIRECT CONTACT
+                            <RollingIndexCounter value="01" /> DIRECT CONTACT
                         </span>
                         
                         <div className="space-y-4 text-sm text-white/80 leading-relaxed font-sans">
@@ -137,7 +134,9 @@ export default function Footer() {
                                     Greater Noida, Delhi NCR, India
                                 </p>
                                 <div className="mt-2 space-y-1 font-mono text-xs text-[#3CFF8F]">
-                                    <a href="tel:+919310024091" className="block hover:underline">+91 93100 24091</a>
+                                    <a href="tel:+919310024091" className="block hover:underline">
+                                        <SlotHoverText>+91 93100 24091</SlotHoverText>
+                                    </a>
                                 </div>
                             </div>
 
@@ -147,10 +146,10 @@ export default function Footer() {
                                 </p>
                                 <div className="mt-2 space-y-1.5 font-mono text-xs text-[#3CFF8F]">
                                     <a href="mailto:info@coldunestudio.com" className="block hover:underline">
-                                        info@coldunestudio.com
+                                        <SlotHoverText>info@coldunestudio.com</SlotHoverText>
                                     </a>
                                     <a href="mailto:hello@coldunestudio.com" className="block hover:underline">
-                                        hello@coldunestudio.com
+                                        <SlotHoverText>hello@coldunestudio.com</SlotHoverText>
                                     </a>
                                 </div>
                             </div>
@@ -160,10 +159,10 @@ export default function Footer() {
                     {/* Column 2: Navigation Hubs */}
                     <div className="space-y-6">
                         <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#3CFF8F] font-bold block">
-                            02 ARCHIVE NAVIGATION
+                            <RollingIndexCounter value="02" /> ARCHIVE NAVIGATION
                         </span>
 
-                        <ul className="space-y-3 font-universo font-black text-xs uppercase tracking-[0.18em]">
+                        <HoverRosterGroup className="space-y-3 font-universo font-black text-xs uppercase tracking-[0.18em]">
                             {[
                                 { name: "Home", href: "/" },
                                 { name: "Selected Work", href: "/work" },
@@ -172,7 +171,7 @@ export default function Footer() {
                                 { name: "Case Studies", href: "/case-studies" },
                                 { name: "Contact Nexus", href: "/contact" }
                             ].map((item, idx) => (
-                                <li key={item.name}>
+                                <HoverRosterItem key={item.name} id={item.name}>
                                     <Link 
                                         href={item.href}
                                         className="group inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors"
@@ -180,23 +179,23 @@ export default function Footer() {
                                         <span className="font-mono text-[9px] text-[#3CFF8F]/60 group-hover:text-[#3CFF8F] transition-colors">
                                             0{idx + 1}
                                         </span>
-                                        <span className="group-hover:translate-x-1.5 transition-transform duration-200">
-                                            {item.name}
-                                        </span>
+                                        <HoverRosterTitle>
+                                            <SlotHoverText>{item.name}</SlotHoverText>
+                                        </HoverRosterTitle>
                                         <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 text-[#3CFF8F] transition-opacity" />
                                     </Link>
-                                </li>
+                                </HoverRosterItem>
                             ))}
-                        </ul>
+                        </HoverRosterGroup>
                     </div>
 
                     {/* Column 3: Capabilities & Disciplines */}
                     <div className="space-y-6">
                         <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#3CFF8F] font-bold block">
-                            03 CORE CAPABILITIES
+                            <RollingIndexCounter value="03" /> CORE CAPABILITIES
                         </span>
 
-                        <ul className="space-y-3 text-xs font-sans text-white/70">
+                        <HoverRosterGroup className="space-y-3 text-xs font-sans text-white/70">
                             {[
                                 { name: "Branding & Visual Identity", href: "/work/branding" },
                                 { name: "Immersive Web Experiences", href: "/work/websites" },
@@ -205,31 +204,31 @@ export default function Footer() {
                                 { name: "High-Retention Editorial", href: "/work/edits" },
                                 { name: "Strategic Growth Engineering", href: "/work/strategic-growth" }
                             ].map((cap) => (
-                                <li key={cap.name}>
+                                <HoverRosterItem key={cap.name} id={cap.name}>
                                     <Link 
                                         href={cap.href}
                                         className="group inline-flex items-center gap-2 hover:text-[#3CFF8F] transition-colors"
                                     >
                                         <span className="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#3CFF8F] transition-colors" />
-                                        <span className="group-hover:translate-x-1 transition-transform duration-200 font-medium">
-                                            {cap.name}
-                                        </span>
+                                        <HoverRosterTitle className="font-medium">
+                                            <SlotHoverText>{cap.name}</SlotHoverText>
+                                        </HoverRosterTitle>
                                     </Link>
-                                </li>
+                                </HoverRosterItem>
                             ))}
-                        </ul>
+                        </HoverRosterGroup>
                     </div>
 
                     {/* Column 4: Broadcast Signals & Communications */}
                     <div className="space-y-6">
                         <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#3CFF8F] font-bold block">
-                            04 BROADCAST & INTEL
+                            <RollingIndexCounter value="04" /> BROADCAST & INTEL
                         </span>
 
                         <div className="space-y-4">
-                            <p className="text-xs text-white/70 font-sans leading-relaxed">
+                            <EditorialFadeRise as="p" className="text-xs text-white/70 font-sans leading-relaxed">
                                 Join elite founders and marketing directors receiving private creative briefings and design insights.
-                            </p>
+                            </EditorialFadeRise>
 
                             <form onSubmit={handleSubscribe} className="relative">
                                 <input
@@ -269,7 +268,7 @@ export default function Footer() {
                                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#3CFF8F]/40 text-[10px] font-mono uppercase tracking-wider text-white/70 hover:text-[#3CFF8F] transition-all group"
                                     >
                                         <span className="w-1.5 h-1.5 rounded-full bg-[#3CFF8F]/40 group-hover:bg-[#3CFF8F] shadow-[0_0_6px_#3CFF8F] transition-colors" />
-                                        <span>{social.name}</span>
+                                        <SlotHoverText>{social.name}</SlotHoverText>
                                     </a>
                                 ))}
                             </div>
@@ -292,14 +291,14 @@ export default function Footer() {
                             onClick={() => openLegal("privacy")}
                             className="hover:text-[#3CFF8F] transition-colors cursor-pointer uppercase"
                         >
-                            Privacy Protocol
+                            <SlotHoverText>Privacy Protocol</SlotHoverText>
                         </button>
                         <span className="text-white/20">•</span>
                         <button 
                             onClick={() => openLegal("terms")}
                             className="hover:text-[#3CFF8F] transition-colors cursor-pointer uppercase"
                         >
-                            Terms of Engagement
+                            <SlotHoverText>Terms of Engagement</SlotHoverText>
                         </button>
                     </div>
                 </div>

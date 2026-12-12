@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
+import { SlotHoverText, MaskedLineReveal } from "@/components/ui/kinetic";
 
 export default function NotFound() {
     return (
@@ -55,17 +56,16 @@ export default function NotFound() {
                     </span>
                 </motion.div>
 
-                <motion.h2
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.4, duration: 0.8 }}
+                <h2 
                     className="text-3xl md:text-5xl font-serif font-medium mb-10 max-w-2xl mx-auto text-accent leading-tight"
                 >
-                    Lost in the digital void? <br />
-                    <span className="text-text-secondary text-2xl md:text-3xl font-sans font-light mt-4 block">
-                        Let's realign your trajectory.
-                    </span>
-                </motion.h2>
+                    <MaskedLineReveal triggerOnScroll={false} autoSplit={false} delay={0.15}>
+                        <span>Lost in the digital void?</span>
+                        <span className="text-text-secondary text-2xl md:text-3xl font-sans font-light mt-4 block">
+                            Let's realign your trajectory.
+                        </span>
+                    </MaskedLineReveal>
+                </h2>
 
                 {/* Return Button CTA */}
                 <motion.div
@@ -79,7 +79,7 @@ export default function NotFound() {
                     >
                         <ArrowLeft size={18} className="text-accent group-hover:-translate-x-1 transition-transform duration-300" />
                         <span className="text-xs font-bold tracking-[0.2em] uppercase text-accent group-hover:text-accent transition-colors">
-                            Return to Base
+                            <SlotHoverText>Return to Base</SlotHoverText>
                         </span>
                         <div className="absolute bottom-0 left-0 w-full h-[1px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                     </Link>

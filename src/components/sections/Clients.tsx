@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { MaskedLineReveal, HoverRosterGroup, HoverRosterItem } from "../ui/kinetic";
 
 // Map available logos
 const clientLogos = [
@@ -35,10 +36,9 @@ export default function Clients() {
                         className="relative inline-block text-left max-w-7xl"
                     >
                         <h2 className="text-[11vw] md:text-[8rem] lg:text-[11rem] font-universo font-black uppercase leading-[0.8] tracking-tight text-white relative whitespace-nowrap">
-                            MOST OF OUR<br />
-                            CLIENT WORK<br />
-                            COMES FROM<br />
-                            TRUSTED
+                            <MaskedLineReveal autoSplit={false} className="block">
+                                {"MOST OF OUR\nCLIENT WORK\nCOMES FROM\nTRUSTED"}
+                            </MaskedLineReveal>
                             <span className="absolute -bottom-2 md:-bottom-4 lg:-bottom-8 -right-24 md:-right-64 lg:-right-[400px] font-siestha normal-case text-[#3CFF8F] text-[16vw] md:text-[8rem] lg:text-[11rem] -rotate-[8deg]" style={{ textShadow: "0 4px 30px rgba(60,255,143,0.4)" }}>
                                 Referrals
                             </span>
@@ -46,22 +46,19 @@ export default function Clients() {
                     </motion.div>
                 </div>
 
-                <div className="mx-auto flex flex-wrap justify-center gap-12 md:gap-x-20 md:gap-y-16 items-center">
+                <HoverRosterGroup className="mx-auto flex flex-wrap justify-center gap-12 md:gap-x-20 md:gap-y-16 items-center">
                     {clientLogos.map((logo, index) => (
-                        <motion.div
+                        <HoverRosterItem
                             key={index}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.05 }}
+                            id={logo.name}
                             className="w-[40%] md:w-[25%] lg:w-[18%] flex items-center justify-center group/logo"
                         >
                             {logo.src ? (
                                 <div 
-                                    className="relative w-full max-w-[320px] md:max-w-[450px] aspect-[2/1] transition-all duration-700 group-hover:scale-105" 
+                                    className="relative w-full max-w-[320px] md:max-w-[450px] aspect-[2/1] transition-all duration-700 group-hover/logo:scale-105" 
                                     style={
                                         logo.name === "Faiqa Clothing" ? {} 
-                                        : (logo as any).isWhiteLogo ? { filter: 'brightness(0) invert(1)' } 
+                                        : (logo as { isWhiteLogo?: boolean }).isWhiteLogo ? { filter: 'brightness(0) invert(1)' } 
                                         : { filter: 'invert(1) grayscale(1) contrast(10) brightness(1.2)', mixBlendMode: 'screen', isolation: 'isolate' }
                                     }
                                 >
@@ -78,9 +75,9 @@ export default function Clients() {
                                     {logo.name}
                                 </span>
                             )}
-                        </motion.div>
+                        </HoverRosterItem>
                     ))}
-                </div>
+                </HoverRosterGroup>
             </div>
             
             {/* Cinematic Overlay */}

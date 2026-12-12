@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { SlotHoverText, MaskedLineReveal, EditorialFadeRise } from "@/components/ui/kinetic";
 
 export default function CaseStudiesSelection() {
     const router = useRouter();
@@ -64,7 +65,7 @@ export default function CaseStudiesSelection() {
                     className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#3CFF8F]/40 text-xs font-mono uppercase tracking-wider text-white/70 hover:text-[#3CFF8F] transition-all shadow-lg backdrop-blur-xl"
                 >
                     <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
-                    <span>Back to Studio</span>
+                    <SlotHoverText>Back to Studio</SlotHoverText>
                 </Link>
 
                 <span className="text-[10px] font-mono tracking-widest text-white/40 uppercase hidden sm:inline">
@@ -77,23 +78,22 @@ export default function CaseStudiesSelection() {
                 
                 {/* Heading */}
                 <div className="text-center mb-10 sm:mb-16">
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
+                    <h1 
                         className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight leading-none"
                     >
-                        <span className="font-universo font-black uppercase text-white">Slide to </span>
+                        <MaskedLineReveal triggerOnScroll={false} autoSplit={false} delay={0.1} className="inline-block">
+                            <span className="font-universo font-black uppercase text-white">Slide to </span>
+                        </MaskedLineReveal>
                         <span 
                             className="font-siestha normal-case text-[#3CFF8F] -rotate-[5deg] inline-block ml-2 sm:ml-4 drop-shadow-[0_4px_30px_rgba(60,255,143,0.45)]"
                             style={{ textShadow: "0 4px 30px rgba(60,255,143,0.45)" }}
                         >
                             Select
                         </span>
-                    </motion.h1>
-                    <p className="text-xs sm:text-sm text-white/50 font-sans mt-4 max-w-md mx-auto">
+                    </h1>
+                    <EditorialFadeRise triggerOnScroll={false} delay={0.2} as="p" className="text-xs sm:text-sm text-white/50 font-sans mt-4 max-w-md mx-auto">
                         Drag the selector or click directly to explore our flagship case studies.
-                    </p>
+                    </EditorialFadeRise>
                 </div>
 
                 {/* Two Distinct Destinations (Left: Bimbra 4x4, Right: Arjun Fauzdarr) */}

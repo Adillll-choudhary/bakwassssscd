@@ -8,6 +8,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import ContactForm from "../ui/ContactForm";
 import { useContactModal } from "@/context/ContactModalContext";
+import { SlotHoverText } from "../ui/kinetic";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -34,22 +35,7 @@ const workCategories = [
 
 
 const RollText = ({ text }: { text: string }) => {
-    return (
-        <span className="relative inline-flex overflow-hidden">
-            {text.split("").map((char, i) => (
-                <span
-                    key={i}
-                    className="relative inline-block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full"
-                    style={{ transitionDelay: `${i * 30}ms` }}
-                >
-                    <span className="inline-block">{char === " " ? "\u00A0" : char}</span>
-                    <span className="absolute left-0 top-full inline-block text-[#3CFF8F]">
-                        {char === " " ? "\u00A0" : char}
-                    </span>
-                </span>
-            ))}
-        </span>
-    );
+    return <SlotHoverText cloneClassName="text-[#3CFF8F]">{text}</SlotHoverText>;
 };
 
 export default function Navbar() {
@@ -201,7 +187,7 @@ export default function Navbar() {
                             }}
                             className="mt-12 w-full max-w-[400px] py-5 rounded-full bg-[#064E3B] text-white text-xl font-bold hover:bg-[#065F46] transition-colors duration-300"
                         >
-                            Start Project
+                            <SlotHoverText>Start Project</SlotHoverText>
                         </motion.button>
                     </motion.div>
                 )}

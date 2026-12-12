@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Mail, Calendar, Clock, ArrowRight, Play, RefreshCcw, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { SlotHoverText, MaskedLineReveal, EditorialFadeRise, RollingIndexCounter } from "@/components/ui/kinetic";
 
 export default function ThankYouPage() {
     return (
@@ -21,25 +22,24 @@ export default function ThankYouPage() {
                 {/* ─── HERO: THE EDITORIAL STATEMENT ─── */}
                 <header className="mb-40">
                     <div className="relative">
-                        <motion.h1 
-                            initial={{ y: 60, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                        <h1 
                             className="font-serif italic text-6xl md:text-8xl lg:text-9xl leading-[0.95] tracking-tight mb-12 relative z-10"
                         >
-                            You’re in. <br/>
-                            <span className="bg-gradient-to-r from-white via-white/70 to-white/90 bg-clip-text text-transparent">Let’s build.</span>
-                        </motion.h1>
+                            <MaskedLineReveal triggerOnScroll={false} autoSplit={false} delay={0.1}>
+                                <span>You’re in.</span>
+                                <span className="bg-gradient-to-r from-white via-white/70 to-white/90 bg-clip-text text-transparent">Let’s build.</span>
+                            </MaskedLineReveal>
+                        </h1>
                     </div>
 
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 0.6 }}
+                    <EditorialFadeRise
+                        triggerOnScroll={false}
+                        delay={0.25}
+                        as="p"
                         className="text-accent text-lg md:text-xl max-w-2xl font-light leading-relaxed mb-12 font-sans"
                     >
                         Your discovery session is officially integrated. We have dispatched the meeting coordinates to your primary digital channel.
-                    </motion.p>
+                    </EditorialFadeRise>
                 </header>
 
                 {/* ─── NEXT STEPS: ARCHITECTURAL GRID ─── */}
@@ -73,7 +73,9 @@ export default function ThankYouPage() {
                                 {step.num}
                             </span>
                             <div className="relative z-10">
-                                <span className="text-[#3CFF8F] font-syne font-bold text-[9px] uppercase tracking-[0.3em] block mb-12 opacity-50">Step {step.num}</span>
+                                <span className="text-[#3CFF8F] font-syne font-bold text-[9px] uppercase tracking-[0.3em] block mb-12 opacity-50">
+                                    Step <RollingIndexCounter value={step.num} />
+                                </span>
                                 <h3 className="text-3xl font-serif italic mb-6 text-accent">{step.title}</h3>
                                 <p className="text-accent text-sm leading-loose max-w-[260px] font-sans tracking-wide">{step.text}</p>
                             </div>
@@ -92,22 +94,20 @@ export default function ThankYouPage() {
                     >
                         The Coldune Standard
                     </motion.span>
-                    <motion.h2 
-                        initial={{ y: 30, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
-                        viewport={{ once: true }}
+                    <h2 
                         className="font-serif italic text-6xl md:text-8xl lg:text-9xl mb-12 leading-[0.9] tracking-tighter"
                     >
-                        Beyond <br/>
-                        <span className="bg-gradient-to-r from-white via-[#3CFF8F] to-white bg-clip-text text-transparent italic">Execution.</span>
-                    </motion.h2>
-                    <motion.p 
-                        initial={{ y: 20, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
+                        <MaskedLineReveal autoSplit={false}>
+                            <span>Beyond</span>
+                            <span className="bg-gradient-to-r from-white via-[#3CFF8F] to-white bg-clip-text text-transparent italic">Execution.</span>
+                        </MaskedLineReveal>
+                    </h2>
+                    <EditorialFadeRise
+                        as="p"
                         className="text-accent text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto font-light font-sans"
                     >
                         We engineer digital legacies. You have initiated a partnership with an agency that prioritizes cinematic quality and strategic impact over the status quo. 
-                    </motion.p>
+                    </EditorialFadeRise>
                 </section>
 
                 {/* ─── FOOTER: THE AGENCY SEAL ─── */}
@@ -121,11 +121,11 @@ export default function ThankYouPage() {
                         <div className="flex flex-col items-start md:items-end gap-10">
                             <div className="flex gap-12">
                                 <Link href="/" className="group flex items-center gap-2 font-syne font-bold text-[10px] uppercase tracking-[0.2em] text-accent hover:text-accent transition-colors">
-                                    Return to Nexus
+                                    <SlotHoverText>Return to Nexus</SlotHoverText>
                                     <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                 </Link>
                                 <button className="group flex items-center gap-2 font-syne font-bold text-[10px] uppercase tracking-[0.2em] text-accent hover:text-[#3CFF8F] transition-colors">
-                                    Reschedule
+                                    <SlotHoverText>Reschedule</SlotHoverText>
                                     <RefreshCcw className="w-3 h-3 group-hover:rotate-180 transition-transform duration-700" />
                                 </button>
                             </div>

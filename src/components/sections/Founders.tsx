@@ -6,6 +6,7 @@ import { useRef, useState, useEffect } from "react";
 import { Sparkles, Quote, Instagram, Linkedin, Twitter, Users } from "lucide-react";
 import { usePerformance } from "@/hooks/usePerformance";
 import { useContactModal } from "@/context/ContactModalContext";
+import { MaskedLineReveal, EditorialFadeRise } from "../ui/kinetic";
 
 const founders = [
     {
@@ -125,21 +126,22 @@ function FounderCard({ founder, index, isMobile }: { founder: typeof founders[0]
                     className="space-y-8"
                 >
                     <h2 className="text-5xl sm:text-6xl md:text-[7vw] lg:text-[7.5rem] text-white tracking-tighter leading-[0.85]">
-                        <span className="font-universo font-black uppercase">{founder.name}</span> <br />
-                        <span 
-                            className="block mt-2 md:mt-4 text-4xl md:text-6xl font-siestha normal-case font-light tracking-normal whitespace-nowrap leading-normal text-[#3CFF8F] inline-block -rotate-[3deg]"
-                            style={{ textShadow: "0 4px 25px rgba(60,255,143,0.35)" }}
-                        >
-                            {founder.role}
-                        </span>
+                        <MaskedLineReveal autoSplit={false} className="inline-block">
+                            <span className="font-universo font-black uppercase">{founder.name}</span>
+                        </MaskedLineReveal>
+                        <br />
+                        <MaskedLineReveal autoSplit={false} delay={0.12} className="inline-block mt-2 md:mt-4">
+                            <span 
+                                className="block text-4xl md:text-6xl font-siestha normal-case font-light tracking-normal whitespace-nowrap leading-normal text-[#3CFF8F] inline-block -rotate-[3deg]"
+                                style={{ textShadow: "0 4px 25px rgba(60,255,143,0.35)" }}
+                            >
+                                {founder.role}
+                            </span>
+                        </MaskedLineReveal>
                     </h2>
                 </motion.div>
 
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 }}
+                <EditorialFadeRise
                     className={`space-y-4 max-w-xl ${index % 2 === 0 ? "" : "lg:ml-auto"}`}
                 >
                     {founder.bio.map((p, i) => (
@@ -150,7 +152,7 @@ function FounderCard({ founder, index, isMobile }: { founder: typeof founders[0]
                             {p}
                         </p>
                     ))}
-                </motion.div>
+                </EditorialFadeRise>
 
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
@@ -162,9 +164,9 @@ function FounderCard({ founder, index, isMobile }: { founder: typeof founders[0]
                     <div className="absolute top-6 left-6 opacity-20 text-[#3CFF8F]">
                         <Quote size={36} strokeWidth={1.5} />
                     </div>
-                    <p className="text-lg sm:text-xl md:text-2xl font-sans text-white/90 italic leading-relaxed relative z-10 pl-6 border-l-2 border-[#3CFF8F]/40">
+                    <EditorialFadeRise as="p" delay={0.15} className="text-lg sm:text-xl md:text-2xl font-sans text-white/90 italic leading-relaxed relative z-10 pl-6 border-l-2 border-[#3CFF8F]/40">
                         "{founder.quote}"
-                    </p>
+                    </EditorialFadeRise>
                 </motion.div>
 
 
@@ -194,21 +196,19 @@ export default function Founders() {
                         viewport={{ once: true }}
                         className="space-y-10"
                     >
-                        <motion.h2 
-                            initial="initial"
-                            whileInView="animate"
-                            viewport={{ once: true, amount: 0.5 }}
-                            className="text-[12vw] md:text-[9.5vw] lg:text-[11rem] font-universo font-black uppercase leading-[0.8] tracking-tighter text-[#D4D4D4] relative flex flex-col items-start whitespace-nowrap"
-                        >
-                            <motion.span variants={{ initial: { y: "50%", opacity: 0 }, animate: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }} className="inline-block">ARCHITECTS OF</motion.span>
-                            <motion.span variants={{ initial: { y: "50%", opacity: 0 }, animate: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.1 }} className="inline-block">BRANDS BUILT</motion.span>
-                            <motion.span variants={{ initial: { y: "50%", opacity: 0 }, animate: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.2 }} className="relative flex items-center inline-block">
-                                TO
+                        <h2 className="text-[12vw] md:text-[9.5vw] lg:text-[11rem] font-universo font-black uppercase leading-[0.8] tracking-tighter text-[#D4D4D4] relative flex flex-col items-start whitespace-nowrap">
+                            <MaskedLineReveal autoSplit={false} className="flex flex-col items-start">
+                                {"ARCHITECTS OF\nBRANDS BUILT"}
+                            </MaskedLineReveal>
+                            <span className="relative flex items-center inline-block">
+                                <MaskedLineReveal autoSplit={false} delay={0.16} className="inline-block">
+                                    TO
+                                </MaskedLineReveal>
                                 <span className="absolute left-[80%] md:left-[110%] top-[-10%] md:top-[-20%] font-siestha normal-case text-[#3CFF8F] text-[22vw] md:text-[14vw] lg:text-[16rem] -rotate-[10deg] leading-none z-10" style={{ textShadow: "0 4px 40px rgba(60,255,143,0.5)" }}>
                                     Matter
                                 </span>
-                            </motion.span>
-                        </motion.h2>
+                            </span>
+                        </h2>
                     </motion.div>
                 </div>
 

@@ -8,6 +8,7 @@ import GreenParticles from "../ui/GreenParticles";
 import { useContactModal } from "@/context/ContactModalContext";
 import RevealHeading from "../ui/RevealHeading";
 import RevealText from "../ui/RevealText";
+import { MaskedLineReveal, SlotHoverText } from "../ui/kinetic";
 
 export default function Hero() {
     const sectionRef = useRef<HTMLElement>(null);
@@ -84,14 +85,16 @@ export default function Hero() {
                     {/* Cinematic Hook: Elite Hybrid Typography */}
                     <div className="flex flex-col md:flex-row items-start md:items-end justify-start w-full gap-2 md:gap-4 py-10 px-6 md:px-12 mt-12 md:mt-24 text-left">
                         <motion.div style={{ opacity: line1Opacity }}>
-                            <RevealText 
-                                triggerOnScroll={false} 
+                            <MaskedLineReveal
+                                as="h1"
+                                triggerOnScroll={false}
                                 active={hasPreloaded}
-                                delay={0.2}
+                                delay={0.1}
+                                autoSplit={false}
                                 className="text-3xl md:text-5xl lg:text-7xl font-universo font-black text-white uppercase tracking-[0.2em] leading-[0.9] text-left"
                             >
-                                ARE YOU<br />BORED WITH<br />BEING
-                            </RevealText>
+                                {"ARE YOU\nBORED WITH\nBEING"}
+                            </MaskedLineReveal>
                         </motion.div>
                         
                         <motion.div style={{ opacity: line1Opacity }} className="transform translate-y-4 md:translate-y-8 -translate-x-4 md:-translate-x-[380px] -rotate-[6deg]">
@@ -99,7 +102,7 @@ export default function Hero() {
                                 preset="A" 
                                 triggerOnScroll={false} 
                                 active={hasPreloaded}
-                                delay={0.4}
+                                delay={0.35}
                                 className="text-6xl md:text-[7rem] font-siestha font-light tracking-normal whitespace-nowrap"
                             >
                                 <span className="relative inline-block px-4">
@@ -142,9 +145,9 @@ export default function Hero() {
                         <div className="pointer-events-auto">
                             <button
                                 onClick={() => document.getElementById('spectrum')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="flex items-center gap-3 px-8 py-4 bg-transparent border-2 border-[#3CFF8F] hover:bg-[#3CFF8F]/10 transition-colors rounded-sm text-[#3CFF8F] font-universo font-black text-lg md:text-xl tracking-wider uppercase shadow-lg"
+                                className="group flex items-center gap-3 px-8 py-4 bg-transparent border-2 border-[#3CFF8F] hover:bg-[#3CFF8F]/10 transition-colors rounded-sm text-[#3CFF8F] font-universo font-black text-lg md:text-xl tracking-wider uppercase shadow-lg"
                             >
-                                <span>Check Our Work</span>
+                                <SlotHoverText>Check Our Work</SlotHoverText>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="-mt-1">
                                     <path d="M7 17L17 7M17 7H7M17 7V17" />
                                 </svg>
@@ -155,9 +158,9 @@ export default function Hero() {
                         <div className="pointer-events-auto">
                             <button
                                 onClick={() => window.open('https://calendly.com/coldunestudio/30min', '_blank', 'noopener,noreferrer')}
-                                className="flex items-center gap-3 px-8 py-4 bg-[#3CFF8F] hover:bg-[#3CFF8F]/90 transition-colors rounded-sm text-black font-universo font-black text-lg md:text-xl tracking-wider uppercase shadow-lg"
+                                className="group flex items-center gap-3 px-8 py-4 bg-[#3CFF8F] hover:bg-[#3CFF8F]/90 transition-colors rounded-sm text-black font-universo font-black text-lg md:text-xl tracking-wider uppercase shadow-lg"
                             >
-                                <span>Book a Discovery Call</span>
+                                <SlotHoverText>Book a Discovery Call</SlotHoverText>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="-mt-1">
                                     <path d="M7 17L17 7M17 7H7M17 7V17" />
                                 </svg>
@@ -184,22 +187,24 @@ export default function Hero() {
                     style={{ opacity: line1Opacity }}
                     className="absolute bottom-16 right-6 md:right-12 hidden md:flex flex-col items-end text-right pointer-events-none"
                 >
-                    <RevealText 
+                    <MaskedLineReveal
                         triggerOnScroll={false}
                         active={hasPreloaded}
-                        delay={1.2}
+                        delay={0.9}
+                        autoSplit={false}
                         className="text-lg md:text-xl font-universo font-black text-white uppercase tracking-wide"
                     >
                         Built Different
-                    </RevealText>
-                    <RevealText
+                    </MaskedLineReveal>
+                    <MaskedLineReveal
                         triggerOnScroll={false}
                         active={hasPreloaded}
-                        delay={1.4}
+                        delay={1.05}
+                        autoSplit={false}
                         className="text-lg md:text-xl font-universo font-black text-white uppercase tracking-wide"
                     >
                         Measured Relentlessly
-                    </RevealText>
+                    </MaskedLineReveal>
                 </motion.div>
             </div>
         </section>

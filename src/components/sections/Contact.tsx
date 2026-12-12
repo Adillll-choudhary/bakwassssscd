@@ -5,6 +5,14 @@ import { useState, useEffect, useRef, FormEvent } from "react";
 import { Send, CheckCircle2, Loader2, MessageSquare, Sparkles, MapPin, Mail, Phone, ChevronDown } from "lucide-react";
 import RevealHeading from "../ui/RevealHeading";
 import RevealText from "../ui/RevealText";
+import {
+    SlotHoverText,
+    MaskedLineReveal,
+    EditorialFadeRise,
+    HoverRosterGroup,
+    HoverRosterItem,
+    HoverRosterTitle,
+} from "../ui/kinetic";
 
 const servicesByCategory = {
     "Creative & Design": ["Graphic Designing", "Branding", "Garments Designing", "YouTube Thumbnails", "Posts & Creatives", "Song Composer"],
@@ -92,22 +100,21 @@ export default function Contact() {
                 <div className="flex flex-col lg:flex-row justify-between items-end gap-16 mb-24 md:mb-40">
                     <div className="max-w-4xl w-full">
                         <div className="space-y-10">
-                            <motion.h2 
-                                initial="initial"
-                                whileInView="animate"
-                                viewport={{ once: true, amount: 0.5 }}
-                                className="text-[14vw] md:text-[9vw] lg:text-[10rem] font-universo font-black uppercase leading-[0.85] tracking-tighter text-white relative flex flex-col items-start whitespace-nowrap mb-6"
-                            >
-                                <motion.span variants={{ initial: { y: "50%", opacity: 0 }, animate: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }} className="inline-block">START YOUR</motion.span>
-                                <motion.span variants={{ initial: { y: "50%", opacity: 0 }, animate: { y: 0, opacity: 1 } }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.1 }} className="relative flex items-center inline-block mt-0 md:-mt-4">
-                                    <span className="font-siestha normal-case text-[#3CFF8F] text-[22vw] md:text-[14vw] lg:text-[15rem] leading-none z-10 px-4 py-4 -mx-4 -my-4" style={{ textShadow: "0 4px 40px rgba(60,255,143,0.5)" }}>
-                                        Legacy
-                                    </span>
-                                </motion.span>
-                            </motion.h2>
-                            <RevealText delay={0.2} className="text-lg md:text-xl text-text-secondary max-w-xl font-light leading-relaxed border-l-2 border-accent/30 pl-6 md:pl-8">
+                            <h2 className="text-[14vw] md:text-[9vw] lg:text-[10rem] font-universo font-black uppercase leading-[0.85] tracking-tighter text-white relative flex flex-col items-start whitespace-nowrap mb-6">
+                                <MaskedLineReveal autoSplit={false} className="inline-block">
+                                    <span>START YOUR</span>
+                                </MaskedLineReveal>
+                                <span className="relative flex items-center inline-block mt-0 md:-mt-4">
+                                    <MaskedLineReveal autoSplit={false} delay={0.12} className="inline-block">
+                                        <span className="font-siestha normal-case text-[#3CFF8F] text-[22vw] md:text-[14vw] lg:text-[15rem] leading-none z-10 px-4 py-4 -mx-4 -my-4 inline-block" style={{ textShadow: "0 4px 40px rgba(60,255,143,0.5)" }}>
+                                            Legacy
+                                        </span>
+                                    </MaskedLineReveal>
+                                </span>
+                            </h2>
+                            <EditorialFadeRise delay={0.2} className="text-lg md:text-xl text-text-secondary max-w-xl font-light leading-relaxed border-l-2 border-accent/30 pl-6 md:pl-8">
                                 We are currently accepting new high-impact partnerships. Secure your digital dominance today.
-                            </RevealText>
+                            </EditorialFadeRise>
                         </div>
                     </div>
 
@@ -116,25 +123,28 @@ export default function Contact() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
                     {/* Left: Contact Credentials */}
                     <div className="lg:col-span-5 space-y-12 md:space-y-16 order-2 lg:order-1">
-                        <div className="space-y-8 md:space-y-10">
+                        <HoverRosterGroup className="space-y-8 md:space-y-10">
                             {[
                                 { icon: MapPin, label: "Studio Core", value: "Greater Noida, UP, India" },
                                 { icon: Mail, label: "Encrypted Mail", value: "hello@coldunestudio.com" },
                                 { icon: Phone, label: "Direct Line", value: "+91 9310024091" }
                             ].map((item, i) => (
-                                <div
+                                <HoverRosterItem
                                     key={i}
+                                    id={item.label}
                                     className="group flex items-start gap-6 md:gap-8"
                                 >
                                     <div className="w-14 h-14 md:w-16 md:h-16 rounded-3xl bg-white/[0.02] border border-white/5 flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-black transition-all duration-500">
                                         <item.icon size={28} strokeWidth={1.5} />
                                     </div>
                                     <div className="space-y-1.5 mt-2 overflow-hidden">
-                                        <p className="text-xl md:text-2xl font-serif font-bold text-accent tracking-tight break-words">{item.value}</p>
+                                        <HoverRosterTitle className="text-xl md:text-2xl font-serif font-bold text-accent tracking-tight break-words">
+                                            {item.value}
+                                        </HoverRosterTitle>
                                     </div>
-                                </div>
+                                </HoverRosterItem>
                             ))}
-                        </div>
+                        </HoverRosterGroup>
 
                         {/* Social HUD */}
                         <div className="pt-12 md:pt-16 border-t border-white/5 flex flex-wrap gap-6 md:gap-8">
@@ -150,7 +160,7 @@ export default function Contact() {
                                     rel="noopener noreferrer"
                                     className="text-xs text-accent uppercase tracking-[0.2em] italic transition-colors hover:text-accent hover:-translate-y-1 transform duration-300"
                                 >
-                                    {social.name}
+                                    <SlotHoverText>{social.name}</SlotHoverText>
                                 </a>
                             ))}
                         </div>
@@ -307,7 +317,7 @@ export default function Contact() {
                                             >
                                                 {formState === "loading" ? <Loader2 size={24} className="animate-spin" /> : (
                                                     <>
-                                                        Send Message
+                                                        <SlotHoverText>Send Message</SlotHoverText>
                                                         <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                                                     </>
                                                 )}
