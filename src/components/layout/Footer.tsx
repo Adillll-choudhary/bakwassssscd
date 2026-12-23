@@ -79,16 +79,16 @@ export default function Footer() {
                 <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-12 lg:gap-16 pb-20 sm:pb-28 border-b border-white/10">
                     <div className="max-w-4xl">
                         {/* Monumental Dual Typography Heading */}
-                        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] font-universo font-black uppercase text-white tracking-tight leading-[0.88]">
+                        <h2 className="text-[1.9rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] font-universo font-black uppercase text-white tracking-tight leading-[0.92] sm:leading-[0.88] max-w-full">
                             <MaskedLineReveal autoSplit={false} className="inline-block">
                                 LETS BUILD SOMETHING
                             </MaskedLineReveal>
                             <br />
-                            <span className="inline-block relative mt-2 -rotate-[4deg]">
+                            <span className="inline-block relative mt-2 -rotate-[2deg] sm:-rotate-[4deg]">
                                 <KineticWordCycle
                                     words={dynamicWords}
                                     intervalMs={2400}
-                                    wordClassName="font-siestha normal-case text-[#3CFF8F] tracking-normal text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[8rem] drop-shadow-[0_4px_35px_rgba(60,255,143,0.45)]"
+                                    wordClassName="font-siestha normal-case text-[#3CFF8F] tracking-normal text-[2.65rem] sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[8rem] drop-shadow-[0_4px_35px_rgba(60,255,143,0.45)]"
                                 />
                             </span>
                         </h2>

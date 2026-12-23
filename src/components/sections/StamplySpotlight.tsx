@@ -141,27 +141,27 @@ export default function StamplySpotlight() {
 
           <div className="relative z-10 p-6 sm:p-10 lg:p-12 xl:p-14">
             {/* Top Bar inside Spotlight Card: Stamply Wordmark + Eyebrow + Interactive Cafe Swatches */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 lg:mb-10">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 lg:mb-10">
+              <div className="flex items-center justify-between sm:justify-start flex-wrap gap-2 sm:gap-3">
                 <Link
                   href="/stamply"
-                  className="stamply-glass-pill rounded-full pl-2 pr-4 py-1.5 inline-flex items-center gap-2.5 transition-transform duration-300 hover:-translate-y-0.5"
+                  className="stamply-glass-pill rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <StamplyMark color={activeTheme.color} />
-                  <span className="text-[16px] font-bold tracking-[-0.025em] text-[#0B0F17]">
+                  <span className="text-[15px] sm:text-[16px] font-bold tracking-[-0.025em] text-[#0B0F17]">
                     Stamply
                   </span>
                 </Link>
 
-                <span className="stamply-glass-pill rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B0F17]">
+                <span className="stamply-glass-pill rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#0B0F17] whitespace-nowrap">
                   BUILT IN-HOUSE · SAAS
                 </span>
               </div>
 
               {/* Live Theme Swatch Switcher */}
-              <div className="stamply-glass-pill rounded-full px-3.5 py-1.5 inline-flex items-center gap-2.5">
-                <span className="text-[11px] font-semibold text-slate-600 pl-1 hidden sm:inline">
-                  Live Theme
+              <div className="stamply-glass-pill rounded-full px-3 py-1.5 inline-flex items-center gap-2.5 self-start sm:self-auto">
+                <span className="text-[11px] font-semibold text-slate-600 pl-1">
+                  Theme
                 </span>
                 {THEME_PREVIEWS.map((theme) => {
                   const selected = theme.id === activeId;
@@ -172,7 +172,7 @@ export default function StamplySpotlight() {
                       onClick={() => setActiveId(theme.id)}
                       aria-label={`Preview ${theme.name} theme`}
                       title={`${theme.name} · ${theme.city}`}
-                      className={`w-6 h-6 rounded-full transition-all duration-200 ${
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full transition-all duration-200 ${
                         selected
                           ? "ring-2 ring-[#0B0F17] ring-offset-2 scale-110"
                           : "opacity-75 hover:opacity-100 hover:scale-105"
@@ -181,17 +181,17 @@ export default function StamplySpotlight() {
                     />
                   );
                 })}
-                <span className="text-[12px] font-semibold text-[#0B0F17] pr-1">
+                <span className="text-[11.5px] sm:text-[12px] font-semibold text-[#0B0F17] pr-1">
                   {activeTheme.name}
                 </span>
               </div>
             </div>
 
             {/* Main 2-Column Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
               {/* Left Copy */}
               <div className="lg:col-span-6 flex flex-col items-start text-left">
-                <h2 className="text-[2rem] sm:text-[2.65rem] lg:text-[3rem] xl:text-[3.35rem] font-bold tracking-[-0.04em] leading-[1.03] text-[#0B0F17]">
+                <h2 className="text-[1.72rem] sm:text-[2.65rem] lg:text-[3rem] xl:text-[3.35rem] font-bold tracking-[-0.038em] leading-[1.06] sm:leading-[1.03] text-[#0B0F17]">
                   Stamply — Turn walk-in cafe guests into{" "}
                   <span
                     className="transition-colors duration-500"
@@ -201,23 +201,23 @@ export default function StamplySpotlight() {
                   </span>
                 </h2>
 
-                <p className="mt-5 text-[15px] sm:text-[17px] text-slate-600 leading-[1.58] tracking-[-0.01em] max-w-xl">
+                <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-[17px] text-slate-600 leading-[1.58] tracking-[-0.01em] max-w-xl">
                   Table-QR loyalty, single-use coupon locks, and automated
                   birthday &amp; 30-day win-back offers on WhatsApp. Zero app
                   downloads.
                 </p>
 
-                {/* Crisp Frosted Feature Pills */}
-                <div className="mt-6 flex flex-wrap gap-2">
+                {/* Crisp Frosted Feature Pills (2-up grid on phone, flex wrap on tablet+) */}
+                <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
                   {[
                     "Zero app downloads",
-                    "Single-use coupon lock",
+                    "Single-use lock",
                     "WhatsApp Cloud API",
-                    `${activeTheme.returnRate} avg return rate`,
+                    `${activeTheme.returnRate} avg return`,
                   ].map((pill) => (
                     <span
                       key={pill}
-                      className="rounded-full bg-white/75 border border-white px-3.5 py-1.5 text-[12px] font-semibold text-[#0B0F17] shadow-[0_4px_12px_rgba(15,23,42,0.05)]"
+                      className="rounded-full bg-white/80 border border-white px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12px] font-semibold text-[#0B0F17] shadow-[0_4px_12px_rgba(15,23,42,0.05)] text-center sm:text-left whitespace-nowrap"
                     >
                       {pill}
                     </span>
@@ -225,10 +225,10 @@ export default function StamplySpotlight() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+                <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                   <Link
                     href="/stamply"
-                    className="group/btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0B0F17] hover:bg-neutral-800 text-white px-7 py-4 text-[14px] font-semibold tracking-[-0.01em] shadow-[0_16px_36px_rgba(11,15,23,0.24)] transition-all duration-300 hover:-translate-y-0.5"
+                    className="group/btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0B0F17] hover:bg-neutral-800 text-white px-6 sm:px-7 py-3.5 sm:py-4 text-[13.5px] sm:text-[14px] font-semibold tracking-[-0.01em] shadow-[0_16px_36px_rgba(11,15,23,0.24)] transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap"
                   >
                     <span>Explore Stamply</span>
                     <ArrowRight
@@ -241,7 +241,7 @@ export default function StamplySpotlight() {
                     href={WHATSAPP_SETUP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/wa inline-flex items-center justify-center gap-2 rounded-full bg-white/85 hover:bg-white border border-[#0B0F17]/12 text-[#0B0F17] px-7 py-4 text-[14px] font-semibold tracking-[-0.01em] shadow-[0_8px_24px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5"
+                    className="group/wa inline-flex items-center justify-center gap-2 rounded-full bg-white/85 hover:bg-white border border-[#0B0F17]/12 text-[#0B0F17] px-6 sm:px-7 py-3.5 sm:py-4 text-[13.5px] sm:text-[14px] font-semibold tracking-[-0.01em] shadow-[0_8px_24px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap"
                   >
                     <span>Request Setup</span>
                     <ArrowUpRight
@@ -258,10 +258,10 @@ export default function StamplySpotlight() {
                 <Link
                   href="/stamply"
                   aria-label="Explore Stamply product showcase"
-                  className="group relative block rounded-[28px] p-3 sm:p-4 transition-all duration-500 shadow-[0_28px_72px_-16px_rgba(15,23,42,0.28)]"
+                  className="group relative block rounded-[24px] sm:rounded-[28px] p-2.5 sm:p-4 transition-all duration-500 shadow-[0_28px_72px_-16px_rgba(15,23,42,0.28)]"
                   style={{ background: activeTheme.gradient }}
                 >
-                  <div className="relative aspect-video w-full rounded-[20px] overflow-hidden bg-[#0B0F17] border border-white/40 shadow-[0_18px_40px_rgba(11,15,23,0.3)]">
+                  <div className="relative aspect-video w-full rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#0B0F17] border border-white/40 shadow-[0_18px_40px_rgba(11,15,23,0.3)]">
                     <video
                       src="/videos/stamply-launch.mp4"
                       poster="/videos/stamply-poster.jpg"
@@ -275,21 +275,24 @@ export default function StamplySpotlight() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/40 via-transparent to-transparent pointer-events-none" />
 
                     {/* Top Right Frosted Play Indicator */}
-                    <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/88 backdrop-blur-md text-[#0B0F17] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                      <Play size={14} className="fill-current ml-0.5" />
+                    <span className="absolute top-3 right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/88 backdrop-blur-md text-[#0B0F17] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                      <Play size={13} className="fill-current ml-0.5" />
                     </span>
                   </div>
 
-                  {/* Bottom Floating Frosted Bar */}
-                  <div className="mt-3 px-2 flex items-center justify-between gap-3 text-white">
-                    <div className="flex items-center gap-2 min-w-0">
+                  {/* Bottom Floating Frosted Bar (non-truncating on narrow phones) */}
+                  <div className="mt-2.5 sm:mt-3 px-1.5 sm:px-2 flex items-center justify-between gap-2 text-white">
+                    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                       <span className="w-2 h-2 rounded-full bg-white shrink-0" />
-                      <span className="text-[12.5px] font-semibold truncate">
-                        {activeTheme.name} · {activeTheme.city}
+                      <span className="text-[11.5px] sm:text-[12.5px] font-semibold truncate">
+                        {activeTheme.name}
+                        <span className="hidden sm:inline"> · {activeTheme.city}</span>
                       </span>
                     </div>
-                    <span className="text-[12px] font-semibold bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-3 py-1 tabular-nums shrink-0">
-                      {activeTheme.members} members · {activeTheme.returnRate} return
+                    <span className="text-[10.5px] sm:text-[12px] font-semibold bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-2.5 sm:px-3 py-1 tabular-nums whitespace-nowrap shrink-0">
+                      {activeTheme.members}
+                      <span className="hidden sm:inline"> members</span> · {activeTheme.returnRate}
+                      <span className="hidden sm:inline"> return</span>
                     </span>
                   </div>
                 </Link>

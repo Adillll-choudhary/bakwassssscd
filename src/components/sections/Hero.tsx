@@ -80,10 +80,10 @@ export default function Hero() {
 
             <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden z-40">
                 {/* Center Content Container */}
-                <div className="relative w-full px-6 flex flex-col items-start justify-center text-left">
+                <div className="relative w-full px-5 sm:px-6 flex flex-col items-start justify-center text-left">
                     
                     {/* Cinematic Hook: Elite Hybrid Typography */}
-                    <div className="flex flex-col md:flex-row items-start md:items-end justify-start w-full gap-2 md:gap-4 py-10 px-6 md:px-12 mt-12 md:mt-24 text-left">
+                    <div className="flex flex-col md:flex-row items-start md:items-end justify-start w-full gap-2 md:gap-4 py-6 sm:py-10 px-0 sm:px-6 md:px-12 mt-6 sm:mt-12 md:mt-24 text-left">
                         <motion.div style={{ opacity: line1Opacity }}>
                             <MaskedLineReveal
                                 as="h1"
@@ -91,21 +91,21 @@ export default function Hero() {
                                 active={hasPreloaded}
                                 delay={0.1}
                                 autoSplit={false}
-                                className="text-3xl md:text-5xl lg:text-7xl font-universo font-black text-white uppercase tracking-[0.2em] leading-[0.9] text-left"
+                                className="text-[2rem] sm:text-4xl md:text-5xl lg:text-7xl font-universo font-black text-white uppercase tracking-[0.12em] sm:tracking-[0.2em] leading-[0.95] sm:leading-[0.9] text-left"
                             >
                                 {"ARE YOU\nBORED WITH\nBEING"}
                             </MaskedLineReveal>
                         </motion.div>
                         
-                        <motion.div style={{ opacity: line1Opacity }} className="transform translate-y-4 md:translate-y-8 -translate-x-4 md:-translate-x-[380px] -rotate-[6deg]">
+                        <motion.div style={{ opacity: line1Opacity }} className="transform translate-y-1 md:translate-y-8 translate-x-0 md:-translate-x-[380px] -rotate-[5deg] md:-rotate-[6deg]">
                             <RevealHeading 
                                 preset="A" 
                                 triggerOnScroll={false} 
                                 active={hasPreloaded}
                                 delay={0.35}
-                                className="text-6xl md:text-[7rem] font-siestha font-light tracking-normal whitespace-nowrap"
+                                className="text-5xl sm:text-6xl md:text-[7rem] font-siestha font-light tracking-normal whitespace-nowrap"
                             >
-                                <span className="relative inline-block px-4">
+                                <span className="relative inline-block px-1 sm:px-4">
                                     <span className="text-[#3CFF8F] drop-shadow-[0_0_20px_rgba(60,255,143,0.4)] inline-block leading-normal">
                                         Ordinary?
                                     </span>
@@ -139,29 +139,29 @@ export default function Hero() {
                         animate={hasPreloaded ? { opacity: 1, y: 0 } : {}}
                         style={{ opacity: line1Opacity }}
                         transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
-                        className="mt-24 md:mt-32 w-full px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-start gap-6"
+                        className="mt-8 sm:mt-20 md:mt-32 w-full px-0 sm:px-6 md:px-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-6"
                     >
                         {/* Check Our Work Button */}
-                        <div className="pointer-events-auto">
+                        <div className="pointer-events-auto w-full sm:w-auto">
                             <button
                                 onClick={() => document.getElementById('spectrum')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="group flex items-center gap-3 px-8 py-4 bg-transparent border-2 border-[#3CFF8F] hover:bg-[#3CFF8F]/10 transition-colors rounded-sm text-[#3CFF8F] font-universo font-black text-lg md:text-xl tracking-wider uppercase shadow-lg"
+                                className="group w-full sm:w-auto flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-8 py-3.5 sm:py-4 bg-transparent border-2 border-[#3CFF8F] hover:bg-[#3CFF8F]/10 transition-colors rounded-sm text-[#3CFF8F] font-universo font-black text-xs sm:text-lg md:text-xl tracking-wider uppercase shadow-lg whitespace-nowrap"
                             >
                                 <SlotHoverText>Check Our Work</SlotHoverText>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="-mt-1">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="-mt-0.5 shrink-0">
                                     <path d="M7 17L17 7M17 7H7M17 7V17" />
                                 </svg>
                             </button>
                         </div>
 
                         {/* Discovery Call Button */}
-                        <div className="pointer-events-auto">
+                        <div className="pointer-events-auto w-full sm:w-auto">
                             <button
                                 onClick={() => window.open('https://calendly.com/coldunestudio/30min', '_blank', 'noopener,noreferrer')}
-                                className="group flex items-center gap-3 px-8 py-4 bg-[#3CFF8F] hover:bg-[#3CFF8F]/90 transition-colors rounded-sm text-black font-universo font-black text-lg md:text-xl tracking-wider uppercase shadow-lg"
+                                className="group w-full sm:w-auto flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-8 py-3.5 sm:py-4 bg-[#3CFF8F] hover:bg-[#3CFF8F]/90 transition-colors rounded-sm text-black font-universo font-black text-xs sm:text-lg md:text-xl tracking-wider uppercase shadow-lg whitespace-nowrap"
                             >
                                 <SlotHoverText>Book a Discovery Call</SlotHoverText>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="-mt-1">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter" className="-mt-0.5 shrink-0">
                                     <path d="M7 17L17 7M17 7H7M17 7V17" />
                                 </svg>
                             </button>

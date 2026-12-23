@@ -598,9 +598,18 @@ nextjs-portal,
 }
 
 .stamply-hero-title {
-  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.038em;
+  font-size: clamp(2rem, 5.6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.036em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .stamply-cursor-scope,

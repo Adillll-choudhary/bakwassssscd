@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Headphones } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function GlobalAudio() {
+    const pathname = usePathname();
+    const isStamply = pathname?.startsWith("/stamply") ?? false;
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [isMuted, setIsMuted] = useState(true); // Always start muted to respect browser autoplay policies until user interacts
     const [isActiveZone, setIsActiveZone] = useState(true);
@@ -100,18 +103,16 @@ export default function GlobalAudio() {
         setIsMuted(!isMuted);
     };
 
+    if (isStamply) return null;
+
     return (
         <>
-            <audio ref={audioRef} loop preload="auto">
-                <source src="/audio/coldunestudio.mp3" type="audio/mpeg" />
-            </audio>
-
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 1 }}
                 onClick={toggleMute}
-                className="fixed bottom-6 left-6 md:bottom-8 md:left-12 z-[999] flex items-center gap-2 text-white/70 hover:text-white transition-colors cursor-pointer"
+                className="fixed bottom-5 left-4 md:bottom-8 md:left-12 z-40 flex items-center gap-2 text-white/70 hover:text-white transition-colors cursor-pointer"
                 aria-label={isMuted ? "Unmute" : "Mute"}
             >
                 {!isMuted ? (

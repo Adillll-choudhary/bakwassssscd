@@ -110,6 +110,19 @@ export default function Navbar() {
         };
     }, []);
 
+    // Lock background scroll when mobile menu is open (prevents dual scrollbars)
+    useEffect(() => {
+        if (!mobileMenuOpen) return;
+        const prevBodyOverflow = document.body.style.overflow;
+        const prevHtmlOverflow = document.documentElement.style.overflow;
+        document.body.style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
+        return () => {
+            document.body.style.overflow = prevBodyOverflow;
+            document.documentElement.style.overflow = prevHtmlOverflow;
+        };
+    }, [mobileMenuOpen]);
+
     const mounted = useSyncExternalStore(
         () => () => {},
         () => true,
@@ -168,7 +181,7 @@ export default function Navbar() {
                         href="/"
                         className={clsx(
                             "block hover:scale-105 transition-all duration-300",
-                            isStamply && "rounded-full bg-[#0B0F17]/88 backdrop-blur-2xl px-4 py-1 border border-white/15 shadow-[0_10px_28px_rgba(11,15,23,0.24)]"
+                            (isStamply || isScrolled) && "rounded-full bg-[#0B0F17]/86 backdrop-blur-2xl px-3 md:px-4 py-1 border border-white/15 shadow-[0_10px_28px_rgba(11,15,23,0.28)]"
                         )}
                     >
                         <Image 
@@ -177,8 +190,8 @@ export default function Navbar() {
                             width={280} 
                             height={90} 
                             className={clsx(
-                                "object-contain w-auto",
-                                isStamply ? "h-[38px] md:h-[46px]" : "h-[55px] md:h-[85px]"
+                                "object-contain w-auto transition-all duration-300",
+                                (isStamply || isScrolled) ? "h-[34px] md:h-[46px]" : "h-[46px] md:h-[85px]"
                             )}
                             priority
                         />
@@ -188,8 +201,8 @@ export default function Navbar() {
                 {/* --- RIGHT: NAVIGATION & CTA --- */}
                 <div
                     className={clsx(
-                        "flex items-center gap-4 lg:gap-6 pointer-events-auto transition-all duration-300",
-                        isStamply && "rounded-full bg-[#0B0F17]/88 backdrop-blur-2xl px-5 md:px-6 py-2.5 border border-white/15 shadow-[0_10px_28px_rgba(11,15,23,0.24)]"
+                        "flex items-center gap-3 md:gap-4 lg:gap-6 pointer-events-auto transition-all duration-300",
+                        (isStamply || isScrolled) && "rounded-full bg-[#0B0F17]/86 backdrop-blur-2xl px-3.5 md:px-6 py-2 md:py-2.5 border border-white/15 shadow-[0_10px_28px_rgba(11,15,23,0.28)]"
                     )}
                 >
                     {/* Desktop Links */}
@@ -399,18 +412,19 @@ export default function Navbar() {
                     {/* CTA Button */}
                     <button 
                         onClick={openModal}
-                        className="relative group cursor-pointer py-1 mt-1 text-[#D4D4D4] text-[11px] md:text-[13px] font-universo font-black tracking-widest uppercase"
+                        className="relative group cursor-pointer py-1 mt-0 md:mt-1 text-[#D4D4D4] text-[10px] sm:text-[11px] md:text-[13px] font-universo font-black tracking-wider md:tracking-widest uppercase whitespace-nowrap"
                     >
                         <RollText text="Start Project" />
                     </button>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center mt-1">
+                    <div className="md:hidden flex items-center">
                         <button 
-                            className="text-[#D4D4D4] hover:text-white transition-colors"
+                            className="text-[#D4D4D4] hover:text-white transition-colors p-0.5"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                         >
-                            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
                     </div>
                 </div>
@@ -423,21 +437,21 @@ export default function Navbar() {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed inset-0 z-[998] bg-[#050505] pt-32 pb-10 px-6 flex flex-col items-center text-center overflow-y-auto"
+                        className="fixed inset-0 z-[998] bg-[#050505] pt-24 pb-8 px-6 flex flex-col items-center justify-center text-center overflow-y-auto"
                     >
-                        <div className="flex flex-col gap-2 w-full max-w-[400px]">
+                        <div className="flex flex-col gap-1 w-full max-w-[380px]">
                             {navLinks.map((link, idx) => (
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className="relative group px-6 py-3 w-full flex justify-center items-center overflow-hidden rounded-full"
+                                    className="relative group px-4 py-2.5 w-full flex justify-center items-center overflow-hidden rounded-full"
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
                                     <motion.span
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: 0.1 + idx * 0.05 }}
-                                        className="text-4xl md:text-5xl font-universo font-black text-[#A8BEA4] group-hover:text-[#3CFF8F] uppercase tracking-widest transition-colors duration-300"
+                                        transition={{ delay: 0.08 + idx * 0.04 }}
+                                        className="text-[1.75rem] sm:text-4xl font-universo font-black text-[#A8BEA4] group-hover:text-[#3CFF8F] uppercase tracking-[0.12em] whitespace-nowrap transition-colors duration-300"
                                     >
                                         {link.name}
                                     </motion.span>
@@ -449,46 +463,46 @@ export default function Navbar() {
                         <motion.div
                             initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.38 }}
-                            className="mt-8 pt-6 border-t border-white/10 w-full max-w-[400px] stamply-font"
+                            transition={{ delay: 0.32 }}
+                            className="mt-6 pt-5 border-t border-white/10 w-full max-w-[380px] stamply-font"
                         >
-                            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/45 mb-3">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
                                 Separate In-House SaaS Product
                             </p>
                             <Link
                                 href="/stamply"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="w-full rounded-[24px] bg-white text-[#0B0F17] p-4 flex items-center justify-between gap-3 shadow-[0_16px_40px_rgba(37,99,235,0.28)]"
+                                className="w-full rounded-[22px] bg-white text-[#0B0F17] p-3.5 flex items-center justify-between gap-3 shadow-[0_16px_40px_rgba(37,99,235,0.28)]"
                             >
-                                <div className="flex items-center gap-3 text-left">
-                                    <StamplyNavEmblem size={38} />
-                                    <div>
+                                <div className="flex items-center gap-3 text-left min-w-0">
+                                    <StamplyNavEmblem size={36} />
+                                    <div className="min-w-0">
                                         <div className="flex items-center gap-2">
-                                            <span className="text-[18px] font-bold tracking-[-0.025em] leading-none">
+                                            <span className="text-[17px] font-bold tracking-[-0.025em] leading-none">
                                                 Stamply
                                             </span>
                                             <span className="text-[9px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-[#2563EB]/12 text-[#2563EB]">
                                                 SaaS
                                             </span>
                                         </div>
-                                        <p className="text-[12px] text-slate-600 mt-1">
+                                        <p className="text-[11.5px] text-slate-600 mt-1 truncate">
                                             Cafe QR loyalty &amp; WhatsApp retention
                                         </p>
                                     </div>
                                 </div>
-                                <ArrowUpRight size={20} className="text-[#2563EB] shrink-0" />
+                                <ArrowUpRight size={18} className="text-[#2563EB] shrink-0" />
                             </Link>
                         </motion.div>
                         
                         <motion.button 
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5 }}
+                            transition={{ delay: 0.4 }}
                             onClick={() => {
                                 openModal();
                                 setMobileMenuOpen(false);
                             }}
-                            className="mt-12 w-full max-w-[400px] py-5 rounded-full bg-[#064E3B] text-white text-xl font-bold hover:bg-[#065F46] transition-colors duration-300"
+                            className="mt-6 w-full max-w-[380px] py-4 rounded-full bg-[#064E3B] text-white text-base font-bold hover:bg-[#065F46] transition-colors duration-300"
                         >
                             <SlotHoverText>Start Project</SlotHoverText>
                         </motion.button>
