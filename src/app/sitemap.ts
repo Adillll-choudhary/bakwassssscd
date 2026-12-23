@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     '',
+    '/stamply',
     '/case-studies',
     '/case-studies/arjun-fauzdarr',
     '/case-studies/bimbra-4x4',

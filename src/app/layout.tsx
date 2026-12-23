@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond, Outfit, Syne, Caveat, Dancing_Script, DM_Sans, Poppins } from "next/font/google";
+import { Inter, Cormorant_Garamond, Outfit, Syne, Caveat, Dancing_Script, DM_Sans, Poppins, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import Cursor from "@/components/ui/Cursor";
 import Navbar from "@/components/layout/Navbar";
@@ -78,6 +78,13 @@ const dancingScript = Dancing_Script({
 const dmSans = DM_Sans({
   variable: "--font-dmsans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -160,7 +167,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${cormorant.variable} ${outfit.variable} ${syne.variable} ${caveat.variable} ${dancingScript.variable} ${siestha.variable} ${dmSans.variable} ${poppins.variable} antialiased bg-background text-text-primary  max-w-[100vw] selection:bg-accent/30 selection:text-accent`}
+        className={`${inter.variable} ${cormorant.variable} ${outfit.variable} ${syne.variable} ${caveat.variable} ${dancingScript.variable} ${siestha.variable} ${dmSans.variable} ${poppins.variable} ${plusJakarta.variable} antialiased bg-background text-text-primary  max-w-[100vw] selection:bg-accent/30 selection:text-accent`}
       >
         <ContactModalProvider>
           <Cursor />

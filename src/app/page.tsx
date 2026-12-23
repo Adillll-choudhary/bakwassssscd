@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 
 const Clients = dynamic(() => import("@/components/sections/Clients"));
 const Manifesto = dynamic(() => import("@/components/sections/Manifesto"));
+const StamplySpotlight = dynamic(() => import("@/components/sections/StamplySpotlight"));
 const ScrollFramesSection = dynamic(() => import("@/components/sections/ScrollFramesSection"));
 
 export default function Home() {
@@ -40,6 +41,7 @@ export default function Home() {
       <Hero />
       <Clients />
       <Manifesto />
+      <StamplySpotlight />
       <ScrollFramesSection />
     </>
   );

@@ -539,5 +539,101 @@ nextjs-portal,
   }
 }
 
+/* ─── STAMPLY PRODUCT DESIGN SYSTEM (SCOPED TO STAMPLY SURFACES) ─── */
+.stamply-mesh-bg {
+  background-color: #f4f7fc;
+  background-image:
+    radial-gradient(at 6% 8%, #ffe8dc 0px, transparent 48%),
+    radial-gradient(at 94% 6%, #dce8ff 0px, transparent 50%),
+    radial-gradient(at 88% 52%, #dcf5ee 0px, transparent 46%),
+    radial-gradient(at 14% 64%, #dce8ff 0px, transparent 48%),
+    radial-gradient(at 52% 96%, #ffe8dc 0px, transparent 46%);
+  background-attachment: fixed;
+}
+
+.stamply-mesh-card {
+  background-color: #f4f7fc;
+  background-image:
+    radial-gradient(at 8% 12%, #ffe8dc 0px, transparent 52%),
+    radial-gradient(at 92% 10%, #dce8ff 0px, transparent 54%),
+    radial-gradient(at 84% 92%, #dcf5ee 0px, transparent 50%),
+    radial-gradient(at 16% 88%, #dce8ff 0px, transparent 48%);
+}
+
+.stamply-glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.stamply-glass-pill {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.stamply-glass-tile {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+}
+
+.stamply-dark-pill {
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: 0 16px 36px rgba(11, 15, 23, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stamply-font {
+  font-family: var(--font-jakarta), var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+}
+
+.stamply-hero-title {
+  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+}
+
+.stamply-cursor-scope,
+.stamply-cursor-scope * {
+  cursor: auto !important;
+}
+
+.stamply-cursor-scope a,
+.stamply-cursor-scope a *,
+.stamply-cursor-scope button,
+.stamply-cursor-scope button *,
+.stamply-cursor-scope [role="button"] {
+  cursor: pointer !important;
+}
+
+@keyframes stamply-pulse-ring {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.78;
+  }
+  75% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.stamply-animate-pulse-ring {
+  animation: stamply-pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
 
 

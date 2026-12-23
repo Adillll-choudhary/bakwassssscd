@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useSpring, useMotionValue } from "framer-motion";
 
 interface Particle {
@@ -14,6 +15,8 @@ interface Particle {
 }
 
 export default function Cursor() {
+    const pathname = usePathname();
+    const isStamply = pathname?.startsWith("/stamply") ?? false;
     const [isHovering, setIsHovering] = useState(false);
     const [particles, setParticles] = useState<Particle[]>([]);
     const [isTouchDevice, setIsTouchDevice] = useState(false);
@@ -91,7 +94,7 @@ export default function Cursor() {
         return () => clearInterval(cleanupInterval);
     }, [particles.length]);
 
-    if (isTouchDevice) return null;
+    if (isTouchDevice || isStamply) return null;
 
     return (
         <>
